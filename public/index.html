@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>AURA | Curaduría & Estilo</title>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <title>AURA</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
       --bg: #FAF7F2;
@@ -15,73 +15,42 @@
       --accent: #B4532A;
       --accent-hover: #96411E;
       --border: #E7E0D6;
-      --success: #2E6F40;
       --danger: #B91C1C;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
       font-family: 'DM Sans', sans-serif;
-      background-color: var(--bg);
+      background: var(--bg);
       color: var(--ink);
-      line-height: 1.55;
-      -webkit-font-smoothing: antialiased;
+      line-height: 1.5;
     }
 
-    h1, h2, h3, .serif {
-      font-family: 'Cormorant Garamond', serif;
-    }
-
-    /* Top Announcement & Navbar */
-    .top-strip {
-      background: var(--ink);
-      color: #F5F0E8;
-      text-align: center;
-      font-size: 0.75rem;
-      letter-spacing: 1.5px;
-      text-transform: uppercase;
-      padding: 6px 1rem;
-    }
+    h1, h2, h3 { font-family: 'Cormorant Garamond', serif; }
 
     header {
       position: sticky;
       top: 0;
       z-index: 50;
-      background: rgba(250, 247, 242, 0.9);
-      backdrop-filter: blur(12px);
+      background: rgba(250, 247, 242, 0.92);
+      backdrop-filter: blur(10px);
       border-bottom: 1px solid var(--border);
       padding: 1rem 3rem;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 1rem;
     }
 
     .brand {
-      display: flex;
-      align-items: baseline;
-      gap: 10px;
       text-decoration: none;
       color: var(--ink);
-    }
-    .brand h1 {
+      font-family: 'Cormorant Garamond', serif;
       font-size: 2rem;
       font-weight: 700;
       letter-spacing: 3px;
-      line-height: 1;
-    }
-    .brand span {
-      font-size: 0.72rem;
-      text-transform: uppercase;
-      letter-spacing: 1.5px;
-      color: var(--muted);
     }
 
-    .nav-controls {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-    }
+    .nav-controls { display: flex; align-items: center; gap: 14px; }
 
     .pill-switch {
       display: flex;
@@ -95,17 +64,15 @@
       background: transparent;
       padding: 6px 16px;
       border-radius: 999px;
-      font-family: inherit;
+      font: inherit;
       font-size: 0.8rem;
       font-weight: 600;
       color: var(--muted);
       cursor: pointer;
-      transition: all 0.25s ease;
     }
     .pill-switch button.active {
       background: var(--ink);
       color: #FAF7F2;
-      box-shadow: 0 2px 8px rgba(28, 25, 23, 0.15);
     }
 
     .cart-btn {
@@ -114,477 +81,244 @@
       color: var(--ink);
       padding: 7px 18px;
       border-radius: 999px;
-      font-family: inherit;
+      font: inherit;
       font-size: 0.82rem;
       font-weight: 600;
       cursor: pointer;
-      display: flex;
+      display: none;
       align-items: center;
       gap: 8px;
-      transition: all 0.2s;
     }
-    .cart-btn:hover {
-      background: var(--ink);
-      color: #FAF7F2;
-    }
+    .cart-btn:hover { background: var(--ink); color: #FAF7F2; }
     .cart-dot {
       background: var(--accent);
-      color: white;
+      color: #fff;
       font-size: 0.7rem;
       padding: 1px 7px;
       border-radius: 999px;
     }
 
-    /* Main Container */
-    .container {
-      max-width: 1260px;
-      margin: 0 auto;
-      padding: 2.5rem 2rem 4rem;
-    }
+    .container { max-width: 1260px; margin: 0 auto; padding: 2.2rem 2rem 4rem; }
 
-    /* Editorial Hero (Cliente) */
-    .hero-editorial {
+    /* Vista Cliente */
+    .hero-cliente {
       display: none;
       grid-template-columns: 1.2fr 0.8fr;
-      gap: 2.5rem;
+      gap: 2rem;
       align-items: center;
       background: var(--surface-alt);
       border: 1px solid var(--border);
-      border-radius: 28px;
-      padding: 3rem 3.5rem;
-      margin-bottom: 3rem;
+      border-radius: 24px;
+      padding: 2.5rem 3rem;
+      margin-bottom: 2.5rem;
     }
-    .hero-eyebrow {
-      font-size: 0.75rem;
-      text-transform: uppercase;
-      letter-spacing: 2px;
-      color: var(--accent);
-      font-weight: 700;
-      margin-bottom: 0.75rem;
-      display: block;
-    }
-    .hero-editorial h2 {
-      font-size: 3rem;
-      line-height: 1.08;
-      font-weight: 700;
-      margin-bottom: 1rem;
-      color: var(--ink);
-    }
-    .hero-editorial p {
-      color: var(--muted);
-      font-size: 0.98rem;
-      max-width: 480px;
-    }
+    .hero-cliente h2 { font-size: 2.6rem; line-height: 1.1; margin-bottom: 0.6rem; }
+    .hero-cliente p { color: var(--muted); font-size: 0.95rem; }
 
     .search-stack {
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      gap: 10px;
       background: var(--surface);
-      padding: 1.5rem;
-      border-radius: 20px;
+      padding: 1.25rem;
+      border-radius: 18px;
       border: 1px solid var(--border);
     }
-    .search-stack input, .search-stack select {
+    .search-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+
+    input, select {
       width: 100%;
-      padding: 0.8rem 1rem;
+      padding: 0.75rem 0.95rem;
       border: 1px solid var(--border);
       border-radius: 12px;
       background: var(--bg);
-      font-family: inherit;
+      font: inherit;
       font-size: 0.88rem;
       color: var(--ink);
       outline: none;
     }
-    .search-stack input:focus { border-color: var(--accent); }
-    .search-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    input:focus, select:focus { border-color: var(--accent); }
 
-    /* Admin Header Bar */
+    /* Barra Admin */
     .admin-bar {
       display: flex;
       justify-content: space-between;
       align-items: center;
       flex-wrap: wrap;
       gap: 1.5rem;
-      padding-bottom: 2rem;
-      margin-bottom: 2.5rem;
+      padding-bottom: 1.8rem;
+      margin-bottom: 2.2rem;
       border-bottom: 1px solid var(--border);
     }
-    .admin-metrics {
-      display: flex;
-      gap: 2.5rem;
-    }
+    .admin-metrics { display: flex; gap: 2.5rem; }
     .metric-item span {
       display: block;
       font-size: 0.72rem;
       text-transform: uppercase;
-      letter-spacing: 1.2px;
+      letter-spacing: 1px;
       color: var(--muted);
     }
     .metric-item strong {
       font-family: 'Cormorant Garamond', serif;
       font-size: 2rem;
-      font-weight: 700;
-      color: var(--ink);
     }
 
-    /* Buttons */
+    /* Botones */
     .btn {
-      padding: 0.72rem 1.4rem;
+      padding: 0.7rem 1.35rem;
       border-radius: 999px;
       border: none;
-      font-family: inherit;
+      font: inherit;
       font-size: 0.84rem;
       font-weight: 600;
       cursor: pointer;
-      transition: all 0.2s ease;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 8px;
+      gap: 6px;
     }
-    .btn-accent { background: var(--accent); color: white; }
-    .btn-accent:hover { background: var(--accent-hover); transform: translateY(-1px); }
+    .btn-accent { background: var(--accent); color: #fff; }
+    .btn-accent:hover { background: var(--accent-hover); }
     .btn-ink { background: var(--ink); color: #FAF7F2; }
-    .btn-ink:hover { background: #332E2B; }
     .btn-ghost { background: transparent; border: 1px solid var(--border); color: var(--ink); }
     .btn-ghost:hover { background: var(--surface-alt); }
-    .btn-danger-soft { background: #FEE2E2; color: var(--danger); }
-    .btn-danger-soft:hover { background: #FECACA; }
-    .btn-sm { padding: 0.5rem 1rem; font-size: 0.78rem; }
+    .btn-danger { background: #FEE2E2; color: var(--danger); }
+    .btn-sm { padding: 0.5rem 0.95rem; font-size: 0.78rem; }
 
-    /* Section Heading */
+    /* Catálogo */
     .catalog-head {
       display: flex;
       justify-content: space-between;
       align-items: baseline;
-      margin-bottom: 1.8rem;
+      margin-bottom: 1.6rem;
     }
-    .catalog-head h3 {
-      font-size: 2rem;
-      font-weight: 700;
-    }
-    .catalog-head span {
-      font-size: 0.85rem;
-      color: var(--muted);
-    }
+    .catalog-head h3 { font-size: 1.9rem; }
+    .catalog-head span { font-size: 0.85rem; color: var(--muted); }
 
-    /* Gallery Product Grid */
     .gallery-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-      gap: 2.2rem 1.8rem;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 2rem 1.6rem;
     }
 
-    .item-card {
-      display: flex;
-      flex-direction: column;
-      background: transparent;
-      transition: transform 0.25s ease;
-    }
-
+    .item-card { display: flex; flex-direction: column; }
     .item-media {
       position: relative;
-      aspect-ratio: 4 / 4.3;
-      border-radius: 22px;
+      aspect-ratio: 4 / 4.2;
+      border-radius: 20px;
       overflow: hidden;
       background: var(--surface-alt);
-      margin-bottom: 1rem;
+      margin-bottom: 0.9rem;
       cursor: pointer;
       border: 1px solid var(--border);
     }
-    .item-media img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      transition: transform 0.5s ease;
-    }
-    .item-card:hover .item-media img {
-      transform: scale(1.05);
-    }
+    .item-media img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.4s; }
+    .item-card:hover .item-media img { transform: scale(1.04); }
 
     .badge-float {
       position: absolute;
-      top: 14px;
-      left: 14px;
+      top: 12px;
+      left: 12px;
       background: rgba(250, 247, 242, 0.92);
-      backdrop-filter: blur(6px);
       padding: 4px 12px;
       border-radius: 999px;
       font-size: 0.72rem;
       font-weight: 700;
-      color: var(--ink);
     }
-    .badge-float.sold-out {
-      background: var(--ink);
-      color: #FAF7F2;
-    }
+    .badge-float.sold-out { background: var(--ink); color: #FAF7F2; }
 
-    .quick-view-hint {
-      position: absolute;
-      bottom: 14px;
-      right: 14px;
-      background: rgba(28, 25, 23, 0.82);
-      color: white;
-      font-size: 0.74rem;
-      padding: 5px 12px;
-      border-radius: 999px;
-      opacity: 0;
-      transform: translateY(6px);
-      transition: all 0.25s ease;
-    }
-    .item-card:hover .quick-view-hint {
-      opacity: 1;
-      transform: translateY(0);
-    }
+    .item-info { display: flex; flex-direction: column; gap: 0.4rem; flex: 1; }
+    .item-topline { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+    .item-name { font-family: 'Cormorant Garamond', serif; font-size: 1.4rem; font-weight: 700; }
+    .item-price { font-weight: 700; color: var(--accent); }
+    .item-sub { font-size: 0.84rem; color: var(--muted); }
+    .item-attrs { display: flex; gap: 10px; font-size: 0.76rem; color: var(--muted); }
 
-    .item-info {
-      display: flex;
-      flex-direction: column;
-      gap: 0.45rem;
-      flex: 1;
-    }
-    .item-topline {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      gap: 10px;
-    }
-    .item-name {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 1.45rem;
-      font-weight: 700;
-      color: var(--ink);
-      line-height: 1.2;
-    }
-    .item-price {
-      font-size: 1.05rem;
-      font-weight: 700;
-      color: var(--accent);
-    }
-    .item-sub {
-      font-size: 0.85rem;
-      color: var(--muted);
-      display: -webkit-box;
-      -webkit-line-clamp: 2;
-      -webkit-box-orient: vertical;
-      overflow: hidden;
-    }
-
-    .item-attrs {
-      display: flex;
-      gap: 12px;
-      font-size: 0.76rem;
-      color: var(--muted);
-      margin: 2px 0 6px;
-    }
-    .item-attrs span::before {
-      content: "• ";
-      color: var(--accent);
-    }
-    .item-attrs span:first-child::before { content: ""; }
-
-    .item-actions {
-      display: flex;
-      gap: 8px;
-      margin-top: auto;
-      padding-top: 0.5rem;
-    }
-    .item-actions .grow { flex: 1; }
-
-    /* Compact Review Strip */
-    .review-pill-box {
-      margin-top: 0.75rem;
+    .review-box {
+      margin-top: 0.5rem;
       background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 0.65rem 0.9rem;
-      font-size: 0.78rem;
-    }
-    .review-pill-head {
-      display: flex;
-      justify-content: space-between;
-      color: var(--muted);
-      font-weight: 600;
-      margin-bottom: 4px;
-    }
-    .review-quote {
-      color: var(--ink);
-      font-style: italic;
-    }
-
-    /* Modals & Drawers */
-    .backdrop {
-      display: none;
-      position: fixed;
-      inset: 0;
-      background: rgba(28, 25, 23, 0.55);
-      backdrop-filter: blur(4px);
-      z-index: 100;
-      align-items: center;
-      justify-content: center;
-      padding: 1rem;
-    }
-    .modal-box {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      width: 100%;
-      max-width: 500px;
-      border-radius: 24px;
-      padding: 2rem;
-      max-height: 90vh;
-      overflow-y: auto;
-      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
-    }
-    .modal-box h3 {
-      font-size: 1.75rem;
-      margin-bottom: 0.35rem;
-    }
-    .modal-sub {
-      font-size: 0.85rem;
-      color: var(--muted);
-      margin-bottom: 1.35rem;
-    }
-
-    .form-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 12px;
-    }
-    .form-field {
-      display: flex;
-      flex-direction: column;
-      gap: 5px;
-      margin-bottom: 0.85rem;
-    }
-    .form-field.full { grid-column: 1 / -1; }
-    .form-field label {
-      font-size: 0.76rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.6px;
-      color: var(--muted);
-    }
-    .form-field input, .form-field select {
-      padding: 0.72rem 0.95rem;
       border: 1px solid var(--border);
       border-radius: 12px;
-      background: var(--bg);
-      font-family: inherit;
-      font-size: 0.9rem;
-      color: var(--ink);
-      outline: none;
+      padding: 0.6rem 0.85rem;
+      font-size: 0.78rem;
     }
-    .form-field input:focus { border-color: var(--accent); }
+    .review-head { display: flex; justify-content: space-between; color: var(--muted); font-weight: 600; margin-bottom: 2px; }
 
-    .modal-actions {
-      display: flex;
-      justify-content: flex-end;
-      gap: 10px;
-      margin-top: 1.25rem;
-    }
+    .item-actions { display: flex; gap: 8px; margin-top: auto; padding-top: 0.6rem; }
+    .item-actions .grow { flex: 1; }
 
-    /* Detail Modal Specifics */
-    .detail-cover {
-      width: 100%;
-      height: 240px;
-      object-fit: cover;
-      border-radius: 16px;
-      margin-bottom: 1.2rem;
-    }
-    .detail-meta-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-      background: var(--bg);
-      padding: 1rem;
-      border-radius: 14px;
-      border: 1px solid var(--border);
-      font-size: 0.84rem;
-      margin: 1rem 0;
-    }
-    .all-reviews {
-      list-style: none;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      max-height: 150px;
-      overflow-y: auto;
-      margin-top: 8px;
-    }
-    .all-reviews li {
-      background: var(--bg);
-      padding: 8px 12px;
-      border-radius: 10px;
-      font-size: 0.82rem;
-    }
-
-    /* Slide Cart Drawer */
-    .drawer-wrap {
+    /* Modales y Bolsa */
+    .backdrop, .drawer-wrap {
       display: none;
       position: fixed;
       inset: 0;
       background: rgba(28, 25, 23, 0.5);
       backdrop-filter: blur(3px);
-      z-index: 120;
-      justify-content: flex-end;
+      z-index: 100;
     }
+    .backdrop { align-items: center; justify-content: center; padding: 1rem; }
+    .modal-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      width: 100%;
+      max-width: 480px;
+      border-radius: 22px;
+      padding: 1.8rem;
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+    .modal-box h3 { font-size: 1.65rem; margin-bottom: 0.8rem; }
+
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .form-field { display: flex; flex-direction: column; gap: 4px; margin-bottom: 0.75rem; }
+    .form-field.full { grid-column: 1 / -1; }
+    .form-field label { font-size: 0.74rem; font-weight: 700; text-transform: uppercase; color: var(--muted); }
+    .modal-actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 1rem; }
+
+    .detail-cover { width: 100%; height: 220px; object-fit: cover; border-radius: 14px; margin-bottom: 1rem; }
+    .detail-meta {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      background: var(--bg);
+      padding: 0.9rem;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      font-size: 0.84rem;
+      margin: 0.8rem 0;
+    }
+    .all-reviews { list-style: none; display: flex; flex-direction: column; gap: 6px; max-height: 140px; overflow-y: auto; margin-top: 6px; }
+    .all-reviews li { background: var(--bg); padding: 8px 10px; border-radius: 10px; font-size: 0.82rem; }
+
+    .drawer-wrap { justify-content: flex-end; z-index: 120; }
     .drawer-panel {
       background: var(--bg);
       width: 100%;
-      max-width: 410px;
+      max-width: 390px;
       height: 100%;
       display: flex;
       flex-direction: column;
       border-left: 1px solid var(--border);
     }
-    .drawer-top {
-      padding: 1.5rem;
-      border-bottom: 1px solid var(--border);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-    .drawer-top h3 { font-size: 1.65rem; }
-    .drawer-items {
-      flex: 1;
-      overflow-y: auto;
-      padding: 1.5rem;
-      display: flex;
-      flex-direction: column;
-      gap: 1rem;
-    }
+    .drawer-top, .drawer-bottom { padding: 1.4rem; border-bottom: 1px solid var(--border); }
+    .drawer-top { display: flex; justify-content: space-between; align-items: center; }
+    .drawer-bottom { border-top: 1px solid var(--border); border-bottom: none; background: var(--surface); }
+    .drawer-items { flex: 1; overflow-y: auto; padding: 1.4rem; display: flex; flex-direction: column; gap: 0.9rem; }
+
     .bag-row {
       display: flex;
       gap: 12px;
       background: var(--surface);
       padding: 10px;
-      border-radius: 14px;
+      border-radius: 12px;
       border: 1px solid var(--border);
       align-items: center;
     }
-    .bag-row img { width: 60px; height: 60px; border-radius: 10px; object-fit: cover; }
-    .bag-info { flex: 1; }
-    .bag-qty { display: flex; align-items: center; gap: 8px; margin-top: 5px; }
-    .bag-qty button {
-      width: 24px; height: 24px; border-radius: 999px;
-      border: 1px solid var(--border); background: var(--bg);
-      cursor: pointer; font-weight: 700;
-    }
-    .drawer-bottom {
-      padding: 1.5rem;
-      background: var(--surface);
-      border-top: 1px solid var(--border);
-    }
-    .bag-total {
-      display: flex;
-      justify-content: space-between;
-      font-size: 1.15rem;
-      font-weight: 700;
-      margin-bottom: 1rem;
-    }
+    .bag-row img { width: 56px; height: 56px; border-radius: 8px; object-fit: cover; }
+    .bag-qty { display: flex; align-items: center; gap: 8px; margin-top: 4px; }
+    .bag-qty button { width: 24px; height: 24px; border-radius: 999px; border: 1px solid var(--border); background: var(--bg); cursor: pointer; }
+    .bag-total { display: flex; justify-content: space-between; font-size: 1.1rem; font-weight: 700; margin-bottom: 0.9rem; }
 
-    /* Toast */
     #toast {
       position: fixed;
       bottom: 24px;
@@ -592,42 +326,32 @@
       transform: translateX(-50%) translateY(90px);
       background: var(--ink);
       color: #FAF7F2;
-      padding: 11px 22px;
+      padding: 10px 20px;
       border-radius: 999px;
       font-size: 0.84rem;
-      font-weight: 500;
       opacity: 0;
-      transition: all 0.3s ease;
+      transition: all 0.25s;
       z-index: 200;
-      box-shadow: 0 10px 25px rgba(0,0,0,0.2);
     }
     #toast.show { transform: translateX(-50%) translateY(0); opacity: 1; }
 
-    @media (max-width: 820px) {
-      header { padding: 1rem 1.25rem; }
-      .hero-editorial { grid-template-columns: 1fr; padding: 2rem; }
-      .hero-editorial h2 { font-size: 2.2rem; }
-      .admin-metrics { gap: 1.2rem; }
+    @media (max-width: 800px) {
+      header { padding: 1rem 1.2rem; }
+      .hero-cliente { grid-template-columns: 1fr; padding: 1.8rem; }
     }
   </style>
 </head>
 <body>
 
-  <div class="top-strip">Envíos sin costo en pedidos seleccionados · Selección Curada 2026</div>
-
   <header>
-    <a href="#" class="brand" onclick="event.preventDefault()">
-      <h1>AURA</h1>
-      <span>Concept Store</span>
-    </a>
+    <a href="#" class="brand" onclick="event.preventDefault()">AURA</a>
 
     <div class="nav-controls">
       <div class="pill-switch">
         <button id="tabAdmin" class="active" onclick="setModo('admin')">Gestión</button>
         <button id="tabCliente" onclick="setModo('cliente')">Boutique</button>
       </div>
-
-      <button id="btnBolsa" class="cart-btn" style="display:none;" onclick="abrirBolsa()">
+      <button id="btnBolsa" class="cart-btn" onclick="abrirBolsa()">
         <span>Bolsa</span>
         <span id="bagCount" class="cart-dot">0</span>
       </button>
@@ -635,19 +359,16 @@
   </header>
 
   <main class="container">
-    <!-- Vista Editorial Cliente -->
-    <section id="vistaClienteHero" class="hero-editorial">
+    <section id="vistaClienteHero" class="hero-cliente">
       <div>
-        <span class="hero-eyebrow">Nueva Temporada</span>
-        <h2>Objetos pensados para acompañarte todos los días.</h2>
-        <p>Descubre piezas seleccionadas por su diseño, funcionalidad y durabilidad. Consulta detalles y reseñas reales antes de elegir.</p>
+        <h2>Catálogo AURA</h2>
+        <p>Consulta disponibilidad, detalles y opiniones de clientes antes de realizar tu pedido.</p>
       </div>
-
       <div class="search-stack">
-        <input id="inputBuscar" type="text" oninput="filtrarCatalogo()" placeholder="Buscar por nombre, detalle o color...">
+        <input id="inputBuscar" type="text" oninput="filtrarCatalogo()" placeholder="Buscar producto o color...">
         <div class="search-row">
           <select id="selectDisponibilidad" onchange="filtrarCatalogo()">
-            <option value="todos">Todo el catálogo</option>
+            <option value="todos">Todos</option>
             <option value="disponibles">En existencia</option>
           </select>
           <select id="selectOrden" onchange="filtrarCatalogo()">
@@ -659,102 +380,62 @@
       </div>
     </section>
 
-    <!-- Barra Superior Administrador -->
     <section id="vistaAdminBar" class="admin-bar">
       <div class="admin-metrics">
-        <div class="metric-item">
-          <span>Modelos</span>
-          <strong id="mModelos">0</strong>
-        </div>
-        <div class="metric-item">
-          <span>Piezas en almacén</span>
-          <strong id="mPiezas">0</strong>
-        </div>
-        <div class="metric-item">
-          <span>Valor inventario</span>
-          <strong id="mValor">$0</strong>
-        </div>
+        <div class="metric-item"><span>Modelos</span><strong id="mModelos">0</strong></div>
+        <div class="metric-item"><span>Piezas en almacén</span><strong id="mPiezas">0</strong></div>
+        <div class="metric-item"><span>Valor inventario</span><strong id="mValor">$0</strong></div>
       </div>
-
-      <button class="btn btn-accent" onclick="abrirModalCrear()">+ Nuevo artículo</button>
+      <button class="btn btn-accent" onclick="abrirModal('modalCrear', true)">+ Nuevo artículo</button>
     </section>
 
-    <!-- Catálogo -->
     <div class="catalog-head">
-      <h3 id="tituloSeccion">Inventario de Boutique</h3>
+      <h3 id="tituloSeccion">Inventario</h3>
       <span id="conteoArticulos">0 piezas</span>
     </div>
     <div id="galeriaProductos" class="gallery-grid"></div>
   </main>
 
-  <!-- Modal Crear Artículo -->
+  <!-- Modal Crear -->
   <div id="modalCrear" class="backdrop" onclick="if(event.target===this) cerrarModal('modalCrear')">
     <div class="modal-box">
       <h3>Nuevo artículo</h3>
-      <p class="modal-sub">Añade una nueva pieza al catálogo de AURA.</p>
       <form id="formCrear" onsubmit="crearProducto(event)">
         <div class="form-grid">
-          <div class="form-field">
-            <label>Código SKU *</label>
-            <input id="pid" required placeholder="Ej. AU-005">
-          </div>
-          <div class="form-field">
-            <label>Nombre *</label>
-            <input id="nombre" required placeholder="Ej. Reloj Minimal">
-          </div>
-          <div class="form-field">
-            <label>Precio ($ MXN) *</label>
-            <input id="precio" type="number" step="0.01" min="0" required placeholder="1650">
-          </div>
-          <div class="form-field">
-            <label>Existencias *</label>
-            <input id="stock" type="number" min="0" required placeholder="10">
-          </div>
-          <div class="form-field full">
-            <label>Descripción *</label>
-            <input id="desc" required placeholder="Describe materiales, estilo y uso...">
-          </div>
-          <div class="form-field">
-            <label>Color / Acabado</label>
-            <input id="color" placeholder="Ej. Arena Mate">
-          </div>
-          <div class="form-field">
-            <label>Garantía</label>
-            <input id="garantia" placeholder="Ej. 12 meses">
-          </div>
-          <div class="form-field full">
-            <label>URL de fotografía</label>
-            <input id="foto" type="url" placeholder="https://...">
-          </div>
+          <div class="form-field"><label>Código SKU *</label><input id="pid" required placeholder="Ej. 006"></div>
+          <div class="form-field"><label>Nombre *</label><input id="nombre" required placeholder="Ej. Reloj"></div>
+          <div class="form-field"><label>Precio ($ MXN) *</label><input id="precio" type="number" step="0.01" min="0" required></div>
+          <div class="form-field"><label>Existencias *</label><input id="stock" type="number" min="0" required></div>
+          <div class="form-field full"><label>Descripción *</label><input id="desc" required></div>
+          <div class="form-field"><label>Color</label><input id="color"></div>
+          <div class="form-field"><label>Garantía</label><input id="garantia"></div>
+          <div class="form-field full"><label>URL de fotografía</label><input id="foto" type="url" placeholder="https://..."></div>
         </div>
         <div class="modal-actions">
           <button type="button" class="btn btn-ghost" onclick="cerrarModal('modalCrear')">Cancelar</button>
-          <button type="submit" class="btn btn-accent">Publicar pieza</button>
+          <button type="submit" class="btn btn-accent">Guardar</button>
         </div>
       </form>
     </div>
   </div>
 
-  <!-- Modal Detalle Producto -->
+  <!-- Modal Detalle -->
   <div id="modalDetalle" class="backdrop" onclick="if(event.target===this) cerrarModal('modalDetalle')">
     <div class="modal-box">
       <img id="detImg" class="detail-cover" src="" alt="Artículo">
-      <div style="display:flex; justify-content:space-between; align-items:baseline; gap:12px;">
+      <div style="display:flex; justify-content:space-between; align-items:baseline;">
         <h3 id="detNombre" style="margin:0;"></h3>
-        <span id="detPrecio" style="font-size:1.2rem; font-weight:700; color:var(--accent);"></span>
+        <span id="detPrecio" style="font-size:1.15rem; font-weight:700; color:var(--accent);"></span>
       </div>
-      <p id="detDesc" style="color:var(--muted); font-size:0.9rem; margin-top:0.4rem;"></p>
-
-      <div class="detail-meta-grid">
-        <div><strong>Referencia:</strong> <span id="detId"></span></div>
-        <div><strong>Estado:</strong> <span id="detStock"></span></div>
-        <div><strong>Acabado:</strong> <span id="detColor"></span></div>
+      <p id="detDesc" style="color:var(--muted); font-size:0.9rem; margin-top:0.3rem;"></p>
+      <div class="detail-meta">
+        <div><strong>SKU:</strong> <span id="detId"></span></div>
+        <div><strong>Stock:</strong> <span id="detStock"></span></div>
+        <div><strong>Color:</strong> <span id="detColor"></span></div>
         <div><strong>Garantía:</strong> <span id="detGarantia"></span></div>
       </div>
-
-      <strong style="font-size:0.78rem; text-transform:uppercase; letter-spacing:1px; color:var(--muted);">Opiniones de clientes</strong>
+      <strong style="font-size:0.76rem; text-transform:uppercase; color:var(--muted);">Opiniones</strong>
       <ul id="detResenas" class="all-reviews"></ul>
-
       <div class="modal-actions">
         <button class="btn btn-ghost" onclick="cerrarModal('modalDetalle')">Cerrar</button>
         <button id="detBtnBolsa" class="btn btn-ink">Añadir a la bolsa</button>
@@ -765,24 +446,14 @@
   <!-- Modal Editar -->
   <div id="modalEditar" class="backdrop" onclick="if(event.target===this) cerrarModal('modalEditar')">
     <div class="modal-box">
-      <h3>Editar pieza</h3>
-      <p class="modal-sub">Actualiza precio, inventario o descripción.</p>
+      <h3>Editar artículo</h3>
       <input type="hidden" id="editId">
-      <div class="form-field">
-        <label>Precio ($ MXN)</label>
-        <input id="editPrecio" type="number" step="0.01">
-      </div>
-      <div class="form-field">
-        <label>Unidades disponibles</label>
-        <input id="editStock" type="number">
-      </div>
-      <div class="form-field">
-        <label>Descripción</label>
-        <input id="editDesc">
-      </div>
+      <div class="form-field"><label>Precio ($ MXN)</label><input id="editPrecio" type="number" step="0.01"></div>
+      <div class="form-field"><label>Existencias</label><input id="editStock" type="number"></div>
+      <div class="form-field"><label>Descripción</label><input id="editDesc"></div>
       <div class="modal-actions">
         <button class="btn btn-ghost" onclick="cerrarModal('modalEditar')">Cancelar</button>
-        <button class="btn btn-ink" onclick="guardarEdicion()">Guardar cambios</button>
+        <button class="btn btn-ink" onclick="guardarEdicion()">Actualizar</button>
       </div>
     </div>
   </div>
@@ -790,27 +461,20 @@
   <!-- Modal Opinar -->
   <div id="modalResena" class="backdrop" onclick="if(event.target===this) cerrarModal('modalResena')">
     <div class="modal-box">
-      <h3>Compartir opinión</h3>
-      <p class="modal-sub">Tu experiencia ayuda a otros compradores de AURA.</p>
+      <h3>Escribir opinión</h3>
       <input type="hidden" id="resenaProdId">
+      <div class="form-field"><label>Nombre</label><input id="resenaCliente" value="Ana López"></div>
       <div class="form-field">
-        <label>Tu nombre</label>
-        <input id="resenaCliente" value="Ana López">
-      </div>
-      <div class="form-field">
-        <label>Valoración</label>
+        <label>Calificación</label>
         <select id="resenaCalif">
-          <option value="5">★★★★★ — Excepcional</option>
-          <option value="4">★★★★☆ — Muy bueno</option>
-          <option value="3">★★★☆☆ — Cumple</option>
-          <option value="2">★★☆☆☆ — Mejorable</option>
-          <option value="1">★☆☆☆☆ — No lo recomiendo</option>
+          <option value="5">★★★★★ (5)</option>
+          <option value="4">★★★★☆ (4)</option>
+          <option value="3">★★★☆☆ (3)</option>
+          <option value="2">★★☆☆☆ (2)</option>
+          <option value="1">★☆☆☆☆ (1)</option>
         </select>
       </div>
-      <div class="form-field">
-        <label>Comentario</label>
-        <input id="resenaTexto" placeholder="¿Qué te pareció la calidad y diseño?">
-      </div>
+      <div class="form-field"><label>Comentario</label><input id="resenaTexto" placeholder="Escribe tu reseña..."></div>
       <div class="modal-actions">
         <button class="btn btn-ghost" onclick="cerrarModal('modalResena')">Cancelar</button>
         <button class="btn btn-accent" onclick="enviarResena()">Publicar</button>
@@ -818,19 +482,16 @@
     </div>
   </div>
 
-  <!-- Bolsa Lateral -->
-  <div id="drawerBolsa" class="drawer-wrap" onclick="if(event.target===this) cerrarBolsa()">
+  <!-- Bolsa -->
+  <div id="drawerBolsa" class="drawer-wrap" onclick="if(event.target===this) cerrarModal('drawerBolsa')">
     <div class="drawer-panel">
       <div class="drawer-top">
         <h3>Tu Bolsa</h3>
-        <button class="btn btn-ghost btn-sm" onclick="cerrarBolsa()">Cerrar</button>
+        <button class="btn btn-ghost btn-sm" onclick="cerrarModal('drawerBolsa')">Cerrar</button>
       </div>
       <div id="bolsaLista" class="drawer-items"></div>
       <div class="drawer-bottom">
-        <div class="bag-total">
-          <span>Subtotal</span>
-          <span id="bolsaTotal">$0</span>
-        </div>
+        <div class="bag-total"><span>Total</span><span id="bolsaTotal">$0</span></div>
         <button id="btnPagar" class="btn btn-accent" style="width:100%;" onclick="finalizarPedido()">Finalizar pedido</button>
       </div>
     </div>
@@ -845,110 +506,97 @@
     let productosCache = [];
     let bolsa = [];
 
+    const $ = id => document.getElementById(id);
+
     function mostrarToast(msg) {
-      const t = document.getElementById('toast');
+      const t = $('toast');
       t.textContent = msg;
       t.classList.add('show');
-      setTimeout(() => t.classList.remove('show'), 3000);
+      setTimeout(() => t.classList.remove('show'), 2800);
+    }
+
+    function abrirModal(id, resetForm = false) {
+      if (resetForm) $('formCrear').reset();
+      $(id).style.display = 'flex';
+    }
+
+    function cerrarModal(id) {
+      $(id).style.display = 'none';
     }
 
     function setModo(modo) {
       modoActual = modo;
-      document.getElementById('tabAdmin').classList.toggle('active', modo === 'admin');
-      document.getElementById('tabCliente').classList.toggle('active', modo === 'cliente');
-
-      document.getElementById('vistaAdminBar').style.display = modo === 'admin' ? 'flex' : 'none';
-      document.getElementById('vistaClienteHero').style.display = modo === 'cliente' ? 'grid' : 'none';
-      document.getElementById('btnBolsa').style.display = modo === 'cliente' ? 'flex' : 'none';
-      document.getElementById('tituloSeccion').textContent = modo === 'admin' ? 'Inventario de Boutique' : 'Colección Disponible';
-
+      $('tabAdmin').classList.toggle('active', modo === 'admin');
+      $('tabCliente').classList.toggle('active', modo === 'cliente');
+      $('vistaAdminBar').style.display = modo === 'admin' ? 'flex' : 'none';
+      $('vistaClienteHero').style.display = modo === 'cliente' ? 'grid' : 'none';
+      $('btnBolsa').style.display = modo === 'cliente' ? 'flex' : 'none';
+      $('tituloSeccion').textContent = modo === 'admin' ? 'Inventario' : 'Catálogo';
       filtrarCatalogo();
-    }
-
-    function actualizarMetricas() {
-      const modelos = productosCache.length;
-      const piezas = productosCache.reduce((sum, p) => sum + Number(p.stock || 0), 0);
-      const valor = productosCache.reduce((sum, p) => sum + (Number(p.precio || 0) * Number(p.stock || 0)), 0);
-
-      document.getElementById('mModelos').textContent = modelos;
-      document.getElementById('mPiezas').textContent = piezas;
-      document.getElementById('mValor').textContent = `$${valor.toLocaleString('es-MX')}`;
     }
 
     async function cargarProductos() {
       const res = await fetch('/api/productos');
       productosCache = await res.json();
-      actualizarMetricas();
+
+      $('mModelos').textContent = productosCache.length;
+      $('mPiezas').textContent = productosCache.reduce((s, p) => s + Number(p.stock || 0), 0);
+      $('mValor').textContent = `$${productosCache.reduce((s, p) => s + Number(p.precio || 0) * Number(p.stock || 0), 0).toLocaleString('es-MX')}`;
+
       filtrarCatalogo();
     }
 
     function filtrarCatalogo() {
-      const q = (document.getElementById('inputBuscar')?.value || '').toLowerCase().trim();
-      const disp = document.getElementById('selectDisponibilidad')?.value || 'todos';
-      const orden = document.getElementById('selectOrden')?.value || 'default';
+      const q = $('inputBuscar').value.toLowerCase().trim();
+      const disp = $('selectDisponibilidad').value;
+      const orden = $('selectOrden').value;
 
-      let filtrados = productosCache.filter(p => {
+      let lista = productosCache.filter(p => {
         const matchTexto = p.nombre.toLowerCase().includes(q) ||
           (p.ficha.descripcion || '').toLowerCase().includes(q) ||
           (p.ficha.detalles?.color || '').toLowerCase().includes(q);
-        const matchStock = disp === 'disponibles' ? p.stock > 0 : true;
-        return matchTexto && matchStock;
+        return matchTexto && (disp === 'disponibles' ? p.stock > 0 : true);
       });
 
-      if (orden === 'menor') filtrados.sort((a, b) => Number(a.precio) - Number(b.precio));
-      if (orden === 'mayor') filtrados.sort((a, b) => Number(b.precio) - Number(a.precio));
+      if (orden === 'menor') lista.sort((a, b) => Number(a.precio) - Number(b.precio));
+      if (orden === 'mayor') lista.sort((a, b) => Number(b.precio) - Number(a.precio));
 
-      renderGaleria(filtrados);
-    }
-
-    function renderGaleria(lista) {
-      const cont = document.getElementById('galeriaProductos');
-      document.getElementById('conteoArticulos').textContent = `${lista.length} pieza(s)`;
-      cont.innerHTML = '';
-
-      lista.forEach(p => {
-        const img = (p.ficha.fotos && p.ficha.fotos.length > 0) ? p.ficha.fotos[0] : DEFAULT_IMG;
+      $('conteoArticulos').textContent = `${lista.length} pieza(s)`;
+      $('galeriaProductos').innerHTML = lista.map(p => {
+        const img = p.ficha.fotos?.[0] || DEFAULT_IMG;
         const agotado = p.stock <= 0;
         const resenas = p.comentarios || [];
-        const ultima = resenas.length > 0 ? resenas[resenas.length - 1] : null;
+        const ultima = resenas[resenas.length - 1];
 
-        cont.innerHTML += `
+        return `
           <article class="item-card">
             <div class="item-media" onclick="abrirDetalle('${p.producto_id}')">
               <img src="${img}" alt="${p.nombre}" onerror="this.src='${DEFAULT_IMG}'">
-              <span class="badge-float ${agotado ? 'sold-out' : ''}">
-                ${agotado ? 'Agotado' : `${p.stock} disp.`}
-              </span>
-              <span class="quick-view-hint">Ver ficha</span>
+              <span class="badge-float ${agotado ? 'sold-out' : ''}">${agotado ? 'Agotado' : `${p.stock} disp.`}</span>
             </div>
-
             <div class="item-info">
               <div class="item-topline">
                 <h4 class="item-name">${p.nombre}</h4>
                 <span class="item-price">$${Number(p.precio).toLocaleString('es-MX')}</span>
               </div>
-
-              <p class="item-sub">${p.ficha.descripcion || 'Pieza de colección.'}</p>
-
+              <p class="item-sub">${p.ficha.descripcion || ''}</p>
               <div class="item-attrs">
-                <span>${p.ficha.detalles?.color || 'Acabado clásico'}</span>
-                <span>Garantía ${p.ficha.detalles?.garantia || '12 meses'}</span>
+                <span>${p.ficha.detalles?.color || 'Estándar'}</span>
+                <span>· Garantía ${p.ficha.detalles?.garantia || '12 meses'}</span>
               </div>
-
               ${ultima ? `
-                <div class="review-pill-box">
-                  <div class="review-pill-head">
+                <div class="review-box">
+                  <div class="review-head">
                     <span>${ultima.cliente} · ${'★'.repeat(ultima.calificacion)}</span>
                     <span>${resenas.length} opinión(es)</span>
                   </div>
-                  <div class="review-quote">"${ultima.texto}"</div>
+                  <div>"${ultima.texto}"</div>
                 </div>
               ` : ''}
-
               <div class="item-actions">
                 ${modoActual === 'admin' ? `
-                  <button class="btn btn-ghost btn-sm grow" onclick="abrirEditar('${p.producto_id}', ${p.precio}, ${p.stock}, '${(p.ficha.descripcion || '').replace(/'/g, "\\'")}')">Editar</button>
-                  <button class="btn btn-danger-soft btn-sm" onclick="eliminarProducto('${p.producto_id}')">Eliminar</button>
+                  <button class="btn btn-ghost btn-sm grow" onclick="abrirEditar('${p.producto_id}')">Editar</button>
+                  <button class="btn btn-danger btn-sm" onclick="eliminarProducto('${p.producto_id}')">Eliminar</button>
                 ` : `
                   <button class="btn btn-ink btn-sm grow" ${agotado ? 'disabled style="opacity:0.45;cursor:not-allowed;"' : ''} onclick="agregarBolsa('${p.producto_id}')">
                     ${agotado ? 'Sin existencia' : 'Añadir a bolsa'}
@@ -959,64 +607,57 @@
             </div>
           </article>
         `;
-      });
-    }
-
-    /* Modales Admin */
-    function abrirModalCrear() {
-      document.getElementById('formCrear').reset();
-      document.getElementById('modalCrear').style.display = 'flex';
+      }).join('');
     }
 
     async function crearProducto(e) {
       e.preventDefault();
       const body = {
-        producto_id: document.getElementById('pid').value.trim(),
-        nombre: document.getElementById('nombre').value.trim(),
-        precio: document.getElementById('precio').value,
-        stock: document.getElementById('stock').value,
-        descripcion: document.getElementById('desc').value.trim(),
-        color: document.getElementById('color').value.trim(),
-        garantia: document.getElementById('garantia').value.trim(),
-        foto: document.getElementById('foto').value.trim()
+        producto_id: $('pid').value.trim(),
+        nombre: $('nombre').value.trim(),
+        precio: $('precio').value,
+        stock: $('stock').value,
+        descripcion: $('desc').value.trim(),
+        color: $('color').value.trim(),
+        garantia: $('garantia').value.trim(),
+        foto: $('foto').value.trim()
       };
-
       const res = await fetch('/api/productos', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(body)
       });
-      const data = await res.json();
-
       if (res.ok) {
         cerrarModal('modalCrear');
-        mostrarToast('Pieza publicada en AURA');
+        mostrarToast('Artículo publicado');
         cargarProductos();
       } else {
-        mostrarToast('Error: ' + data.error);
+        const err = await res.json();
+        mostrarToast('Error: ' + err.error);
       }
     }
 
-    function abrirEditar(id, precio, stock, desc) {
-      document.getElementById('editId').value = id;
-      document.getElementById('editPrecio').value = precio;
-      document.getElementById('editStock').value = stock;
-      document.getElementById('editDesc').value = desc;
-      document.getElementById('modalEditar').style.display = 'flex';
+    function abrirEditar(id) {
+      const p = productosCache.find(item => item.producto_id === id);
+      if (!p) return;
+      $('editId').value = p.producto_id;
+      $('editPrecio').value = p.precio;
+      $('editStock').value = p.stock;
+      $('editDesc').value = p.ficha.descripcion || '';
+      abrirModal('modalEditar');
     }
 
     async function guardarEdicion() {
-      const id = document.getElementById('editId').value;
+      const id = $('editId').value;
       const res = await fetch(`/api/productos/${id}`, {
         method: 'PUT',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
-          precio: document.getElementById('editPrecio').value,
-          stock: document.getElementById('editStock').value,
-          descripcion: document.getElementById('editDesc').value
+          precio: $('editPrecio').value,
+          stock: $('editStock').value,
+          descripcion: $('editDesc').value
         })
       });
-
       if (res.ok) {
         cerrarModal('modalEditar');
         mostrarToast('Cambios guardados');
@@ -1025,63 +666,57 @@
     }
 
     async function eliminarProducto(id) {
-      if (!confirm('¿Retirar esta pieza del catálogo?')) return;
+      if (!confirm('¿Eliminar este artículo?')) return;
       const res = await fetch(`/api/productos/${id}`, { method: 'DELETE' });
       if (res.ok) {
-        mostrarToast('Pieza eliminada');
+        mostrarToast('Artículo eliminado');
         cargarProductos();
       }
     }
 
-    /* Detalle & Reseñas */
     function abrirDetalle(id) {
       const p = productosCache.find(item => item.producto_id === id);
       if (!p) return;
-      const img = (p.ficha.fotos && p.ficha.fotos.length > 0) ? p.ficha.fotos[0] : DEFAULT_IMG;
+      $('detImg').src = p.ficha.fotos?.[0] || DEFAULT_IMG;
+      $('detNombre').textContent = p.nombre;
+      $('detPrecio').textContent = `$${Number(p.precio).toLocaleString('es-MX')} MXN`;
+      $('detDesc').textContent = p.ficha.descripcion || '';
+      $('detId').textContent = p.producto_id;
+      $('detStock').textContent = p.stock > 0 ? `${p.stock} disponibles` : 'Agotado';
+      $('detColor').textContent = p.ficha.detalles?.color || 'Estándar';
+      $('detGarantia').textContent = p.ficha.detalles?.garantia || '12 meses';
 
-      document.getElementById('detImg').src = img;
-      document.getElementById('detNombre').textContent = p.nombre;
-      document.getElementById('detPrecio').textContent = `$${Number(p.precio).toLocaleString('es-MX')} MXN`;
-      document.getElementById('detDesc').textContent = p.ficha.descripcion || '';
-      document.getElementById('detId').textContent = p.producto_id;
-      document.getElementById('detStock').textContent = p.stock > 0 ? `${p.stock} disponibles` : 'Agotado';
-      document.getElementById('detColor').textContent = p.ficha.detalles?.color || 'Clásico';
-      document.getElementById('detGarantia').textContent = p.ficha.detalles?.garantia || '12 meses';
-
-      const btnBolsa = document.getElementById('detBtnBolsa');
+      const btnBolsa = $('detBtnBolsa');
       btnBolsa.style.display = (modoActual === 'cliente' && p.stock > 0) ? 'inline-flex' : 'none';
       btnBolsa.onclick = () => { agregarBolsa(p.producto_id); cerrarModal('modalDetalle'); };
 
-      const lista = document.getElementById('detResenas');
-      lista.innerHTML = (p.comentarios || []).map(c => `
-        <li>
-          <strong>${c.cliente}</strong> · <span style="color:#B4532A;">${'★'.repeat(c.calificacion)}</span>
-          <div>${c.texto}</div>
-        </li>
-      `).join('') || '<li style="color:var(--muted);">Aún no hay opiniones para esta pieza.</li>';
+      $('detResenas').innerHTML = (p.comentarios || []).map(c => `
+        <li><strong>${c.cliente}</strong> · <span style="color:var(--accent);">${'★'.repeat(c.calificacion)}</span><div>${c.texto}</div></li>
+      `).join('') || '<li style="color:var(--muted);">Sin opiniones aún.</li>';
 
-      document.getElementById('modalDetalle').style.display = 'flex';
+      abrirModal('modalDetalle');
     }
 
     function abrirResena(id) {
-      document.getElementById('resenaProdId').value = id;
-      document.getElementById('resenaTexto').value = '';
-      document.getElementById('modalResena').style.display = 'flex';
+      $('resenaProdId').value = id;
+      $('resenaTexto').value = '';
+      abrirModal('modalResena');
     }
 
     async function enviarResena() {
-      const id = document.getElementById('resenaProdId').value;
-      const cliente = document.getElementById('resenaCliente').value.trim() || 'Cliente';
-      const calificacion = document.getElementById('resenaCalif').value;
-      const texto = document.getElementById('resenaTexto').value.trim();
-      if (!texto) return mostrarToast('Escribe un comentario antes de publicar');
+      const id = $('resenaProdId').value;
+      const texto = $('resenaTexto').value.trim();
+      if (!texto) return mostrarToast('Escribe un comentario');
 
       const res = await fetch(`/api/resenas/${id}`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ cliente, calificacion, texto })
+        body: JSON.stringify({
+          cliente: $('resenaCliente').value.trim() || 'Cliente',
+          calificacion: $('resenaCalif').value,
+          texto
+        })
       });
-
       if (res.ok) {
         cerrarModal('modalResena');
         mostrarToast('Opinión publicada');
@@ -1089,14 +724,13 @@
       }
     }
 
-    /* Bolsa de Compras */
     function agregarBolsa(id) {
       const prod = productosCache.find(p => p.producto_id === id);
       if (!prod || prod.stock <= 0) return;
 
       const item = bolsa.find(i => i.producto_id === id);
       if (item) {
-        if (item.cantidad >= prod.stock) return mostrarToast('Límite de inventario alcanzado');
+        if (item.cantidad >= prod.stock) return mostrarToast('Sin más stock disponible');
         item.cantidad += 1;
       } else {
         bolsa.push({
@@ -1104,25 +738,12 @@
           nombre: prod.nombre,
           precio: Number(prod.precio),
           stock: Number(prod.stock),
-          img: (prod.ficha.fotos && prod.ficha.fotos[0]) || DEFAULT_IMG,
+          img: prod.ficha.fotos?.[0] || DEFAULT_IMG,
           cantidad: 1
         });
       }
-      actualizarContadorBolsa();
-      mostrarToast(`"${prod.nombre}" añadido a tu bolsa`);
-    }
-
-    function actualizarContadorBolsa() {
-      document.getElementById('bagCount').textContent = bolsa.reduce((s, i) => s + i.cantidad, 0);
-    }
-
-    function abrirBolsa() {
-      renderBolsa();
-      document.getElementById('drawerBolsa').style.display = 'flex';
-    }
-
-    function cerrarBolsa() {
-      document.getElementById('drawerBolsa').style.display = 'none';
+      actualizarBolsa();
+      mostrarToast(`"${prod.nombre}" añadido a la bolsa`);
     }
 
     function cambiarCantBolsa(id, delta) {
@@ -1132,19 +753,19 @@
 
       if (nueva <= 0) bolsa.splice(idx, 1);
       else if (nueva <= bolsa[idx].stock) bolsa[idx].cantidad = nueva;
-      else mostrarToast('No hay más piezas en almacén');
+      else mostrarToast('Límite de stock alcanzado');
 
-      actualizarContadorBolsa();
-      renderBolsa();
+      actualizarBolsa();
     }
 
-    function renderBolsa() {
-      const cont = document.getElementById('bolsaLista');
-      const btn = document.getElementById('btnPagar');
+    function actualizarBolsa() {
+      $('bagCount').textContent = bolsa.reduce((s, i) => s + i.cantidad, 0);
+      const cont = $('bolsaLista');
+      const btn = $('btnPagar');
 
-      if (bolsa.length === 0) {
+      if (!bolsa.length) {
         cont.innerHTML = '<p style="text-align:center; color:var(--muted); margin-top:3rem;">Tu bolsa está vacía.</p>';
-        document.getElementById('bolsaTotal').textContent = '$0';
+        $('bolsaTotal').textContent = '$0';
         btn.disabled = true;
         btn.style.opacity = '0.45';
         return;
@@ -1159,7 +780,7 @@
         return `
           <div class="bag-row">
             <img src="${i.img}" alt="${i.nombre}">
-            <div class="bag-info">
+            <div style="flex:1;">
               <strong style="font-size:0.9rem;">${i.nombre}</strong>
               <div style="font-size:0.82rem; color:var(--accent); font-weight:700;">$${(i.precio * i.cantidad).toLocaleString('es-MX')}</div>
               <div class="bag-qty">
@@ -1172,14 +793,19 @@
         `;
       }).join('');
 
-      document.getElementById('bolsaTotal').textContent = `$${total.toLocaleString('es-MX')} MXN`;
+      $('bolsaTotal').textContent = `$${total.toLocaleString('es-MX')} MXN`;
+    }
+
+    function abrirBolsa() {
+      actualizarBolsa();
+      abrirModal('drawerBolsa');
     }
 
     async function finalizarPedido() {
-      if (bolsa.length === 0) return;
-      const btn = document.getElementById('btnPagar');
+      if (!bolsa.length) return;
+      const btn = $('btnPagar');
       btn.disabled = true;
-      btn.textContent = 'Procesando pedido...';
+      btn.textContent = 'Procesando...';
 
       for (const item of bolsa) {
         for (let k = 0; k < item.cantidad; k++) {
@@ -1192,16 +818,12 @@
       }
 
       bolsa = [];
-      actualizarContadorBolsa();
-      cerrarBolsa();
+      actualizarBolsa();
+      cerrarModal('drawerBolsa');
       btn.disabled = false;
       btn.textContent = 'Finalizar pedido';
-      mostrarToast('¡Pedido confirmado! Gracias por comprar en AURA');
+      mostrarToast('Pedido confirmado');
       cargarProductos();
-    }
-
-    function cerrarModal(id) {
-      document.getElementById(id).style.display = 'none';
     }
 
     cargarProductos();
