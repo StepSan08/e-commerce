@@ -276,3 +276,4 @@ app.post('/api/resenas/:id', async (req, res) => {
 const PORT = process.env.PORT || 3000;
 app.listen(PORT, () => {
   console.log(`Servidor AURA corriendo en puerto ${PORT}`);
+}
