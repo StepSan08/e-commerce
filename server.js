@@ -29,7 +29,65 @@ if (!getApps().length) {
 }
 const db = getFirestore();
 
-// LEER: Combina productos (Supabase) + fichas y reseñas (Firestore)
+function soloAdmin(req, res, next) {
+  const rol = req.headers['x-rol'];
+  if (rol !== 'admin') {
+    return res.status(403).json({ error: 'Acceso denegado: se requiere rol de administrador.' });
+  }
+  next();
+}
+
+app.post('/api/login', async (req, res) => {
+  try {
+    const { correo } = req.body;
+    if (!correo) return res.status(400).json({ error: 'Ingresa un correo electrónico' });
+
+    const { data, error } = await supabase
+      .from('usuarios')
+      .select('usuario_id, nombre, correo, rol')
+      .eq('correo', correo.trim().toLowerCase())
+      .single();
+
+    if (error || !data) {
+      return res.status(401).json({ error: 'Correo no registrado. Crea una cuenta en la pestaña Registro.' });
+    }
+
+    res.json({ usuario: data });
+  } catch (err) {
+    res.status(500).json({ error: err.message });
+  }
+});
+
+app.post('/api/registro', async (req, res) => {
+  try {
+    const { nombre, correo } = req.body;
+    if (!nombre || !correo) {
+      return res.status(400).json({ error: 'Nombre y correo son obligatorios' });
+    }
+
+    const { data, error } = await supabase
+      .from('usuarios')
+      .insert([{
+        nombre: nombre.trim(),
+        correo: correo.trim().toLowerCase(),
+        rol: 'cliente'
+      }])
+      .select('usuario_id, nombre, correo, rol')
+      .single();
+
+    if (error) {
+      if (error.code === '23505') {
+        return res.status(400).json({ error: 'Ese correo ya está registrado. Inicia sesión.' });
+      }
+      throw error;
+    }
+
+    res.status(201).json({ usuario: data });
+  } catch (err) {
+    res.status(500).json({ error: err.message });
+  }
+});
+
 app.get('/api/productos', async (req, res) => {
   try {
     const { data: productos, error } = await supabase
@@ -59,8 +117,7 @@ app.get('/api/productos', async (req, res) => {
   }
 });
 
-// CREAR: Inserta en Supabase y crea ficha en Firestore
-app.post('/api/productos', async (req, res) => {
+app.post('/api/productos', soloAdmin, async (req, res) => {
   try {
     const { producto_id, nombre, precio, stock, descripcion, color, garantia, foto } = req.body;
 
@@ -90,8 +147,7 @@ app.post('/api/productos', async (req, res) => {
   }
 });
 
-// ACTUALIZAR: Actualiza precio/stock en Supabase y descripción en Firestore
-app.put('/api/productos/:id', async (req, res) => {
+app.put('/api/productos/:id', soloAdmin, async (req, res) => {
   try {
     const { id } = req.params;
     const { precio, stock, descripcion } = req.body;
@@ -114,8 +170,7 @@ app.put('/api/productos/:id', async (req, res) => {
   }
 });
 
-// ELIMINAR: Borra en Supabase y limpia documentos en Firestore
-app.delete('/api/productos/:id', async (req, res) => {
+app.delete('/api/productos/:id', soloAdmin, async (req, res) => {
   try {
     const { id } = req.params;
 
@@ -135,7 +190,6 @@ app.delete('/api/productos/:id', async (req, res) => {
   }
 });
 
-// COMPRAR: Descuenta stock y registra venta + detalle_venta en Supabase
 app.post('/api/comprar', async (req, res) => {
   try {
     const { producto_id, usuario_id } = req.body;
@@ -186,7 +240,6 @@ app.post('/api/comprar', async (req, res) => {
   }
 });
 
-// RESEÑAR: Agrega comentario al arreglo en Firestore
 app.post('/api/resenas/:id', async (req, res) => {
   try {
     const { id } = req.params;
