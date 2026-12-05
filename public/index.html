@@ -639,7 +639,7 @@
       const t = $('toast');
       t.textContent = msg;
       t.classList.add('show');
-      setTimeout(() => t.classList.remove('show'), 2800);
+      setTimeout(() => t.classList.remove('show'), 3200);
     }
 
     function abrirModal(id, resetForm = false) {
@@ -666,32 +666,48 @@
 
     async function iniciarSesion(e) {
       e.preventDefault();
-      const correo = $('loginCorreo').value.trim();
-      const res = await fetch('/api/login', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ correo })
-      });
-      const data = await res.json();
+      try {
+        const correo = $('loginCorreo').value.trim();
+        const res = await fetch('/api/login', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ correo })
+        });
+        const texto = await res.text();
+        let data;
+        try { data = JSON.parse(texto); } catch {
+          return mostrarToast('El servidor aún no actualiza /api/login. Revisa Render.');
+        }
 
-      if (!res.ok) return mostrarToast(data.error || 'Error al iniciar sesión');
-      activarSesion(data.usuario);
+        if (!res.ok) return mostrarToast(data.error || 'Error al iniciar sesión');
+        activarSesion(data.usuario);
+      } catch (err) {
+        mostrarToast('Error de conexión con el servidor');
+      }
     }
 
     async function registrarUsuario(e) {
       e.preventDefault();
-      const nombre = $('regNombre').value.trim();
-      const correo = $('regCorreo').value.trim();
-      const res = await fetch('/api/registro', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ nombre, correo })
-      });
-      const data = await res.json();
+      try {
+        const nombre = $('regNombre').value.trim();
+        const correo = $('regCorreo').value.trim();
+        const res = await fetch('/api/registro', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ nombre, correo })
+        });
+        const texto = await res.text();
+        let data;
+        try { data = JSON.parse(texto); } catch {
+          return mostrarToast('El servidor aún no actualiza /api/registro. Revisa Render.');
+        }
 
-      if (!res.ok) return mostrarToast(data.error || 'No se pudo registrar');
-      mostrarToast('Cuenta creada correctamente');
-      activarSesion(data.usuario);
+        if (!res.ok) return mostrarToast(data.error || 'No se pudo registrar');
+        mostrarToast('Cuenta creada correctamente');
+        activarSesion(data.usuario);
+      } catch (err) {
+        mostrarToast('Error de conexión con el servidor');
+      }
     }
 
     function activarSesion(user) {
