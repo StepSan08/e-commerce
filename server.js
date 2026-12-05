@@ -20,12 +20,10 @@ const renderSecretPath = '/etc/secrets/firebase-key.json';
 const localKeyPath = path.join(__dirname, 'firebase-key.json');
 const serviceAccountPath = fs.existsSync(renderSecretPath) ? renderSecretPath : localKeyPath;
 
-if (!admin.apps.length) {
-  const serviceAccount = require(serviceAccountPath);
-  admin.initializeApp({
-    credential: admin.credential.cert(serviceAccount)
-  });
-}
+const serviceAccount = require(serviceAccountPath);
+admin.initializeApp({
+  credential: admin.credential.cert(serviceAccount)
+});
 const db = admin.firestore();
 
 function soloAdmin(req, res, next) {
