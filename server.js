@@ -4,7 +4,8 @@ const cors = require('cors');
 const path = require('path');
 const fs = require('fs');
 const { createClient } = require('@supabase/supabase-js');
-const admin = require('firebase-admin');
+const { initializeApp, cert, getApps } = require('firebase-admin/app');
+const { getFirestore, FieldValue } = require('firebase-admin/firestore');
 
 const app = express();
 app.use(cors());
@@ -21,10 +22,12 @@ const localKeyPath = path.join(__dirname, 'firebase-key.json');
 const serviceAccountPath = fs.existsSync(renderSecretPath) ? renderSecretPath : localKeyPath;
 
 const serviceAccount = require(serviceAccountPath);
-admin.initializeApp({
-  credential: admin.credential.cert(serviceAccount)
-});
-const db = admin.firestore();
+if (!getApps().length) {
+  initializeApp({
+    credential: cert(serviceAccount)
+  });
+}
+const db = getFirestore();
 
 function soloAdmin(req, res, next) {
   const rol = req.headers['x-rol'];
@@ -243,7 +246,7 @@ app.post('/api/resenas/:id', async (req, res) => {
     const { cliente, calificacion, texto } = req.body;
 
     await db.collection('resenas_productos').doc(id).set({
-      comentarios: admin.firestore.FieldValue.arrayUnion({
+      comentarios: FieldValue.arrayUnion({
         cliente: cliente || 'Cliente',
         calificacion: Number(calificacion),
         texto
