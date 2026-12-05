@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>AURA</title>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
       --bg: #FAF7F2;
@@ -16,6 +16,7 @@
       --accent-hover: #96411E;
       --border: #E7E0D6;
       --danger: #B91C1C;
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -24,114 +25,52 @@
       background: var(--bg);
       color: var(--ink);
       line-height: 1.5;
+      overflow-x: hidden;
     }
 
     h1, h2, h3 { font-family: 'Cormorant Garamond', serif; }
 
-    /* Pantalla de Login */
-    .auth-screen {
-      min-height: 100vh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 1.5rem;
+    /* Animaciones clave */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(18px); }
+      to { opacity: 1; transform: translateY(0); }
     }
-    .auth-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 24px;
-      padding: 2.4rem;
-      width: 100%;
-      max-width: 420px;
-      box-shadow: 0 20px 40px -15px rgba(28, 25, 23, 0.08);
+    @keyframes popBadge {
+      0% { transform: scale(1); }
+      45% { transform: scale(1.35); }
+      100% { transform: scale(1); }
     }
-    .auth-logo {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 2.4rem;
-      font-weight: 700;
-      letter-spacing: 4px;
-      text-align: center;
-      margin-bottom: 0.3rem;
+    @keyframes modalIn {
+      from { opacity: 0; transform: translateY(14px) scale(0.97); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
     }
-    .auth-sub {
-      text-align: center;
-      font-size: 0.86rem;
-      color: var(--muted);
-      margin-bottom: 1.5rem;
-    }
-    .auth-tabs {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      background: var(--surface-alt);
-      padding: 4px;
-      border-radius: 999px;
-      margin-bottom: 1.4rem;
-    }
-    .auth-tabs button {
-      border: none;
-      background: transparent;
-      padding: 7px;
-      border-radius: 999px;
-      font: inherit;
-      font-size: 0.82rem;
-      font-weight: 600;
-      color: var(--muted);
-      cursor: pointer;
-    }
-    .auth-tabs button.active {
-      background: var(--ink);
-      color: #FAF7F2;
-    }
-    .quick-demo {
-      margin-top: 1.3rem;
-      padding-top: 1rem;
-      border-top: 1px solid var(--border);
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-    .quick-demo span {
-      font-size: 0.75rem;
-      color: var(--muted);
-      text-align: center;
-    }
-
-    /* App Principal */
-    #appMain { display: none; }
 
     header {
       position: sticky;
       top: 0;
       z-index: 50;
-      background: rgba(250, 247, 242, 0.92);
-      backdrop-filter: blur(10px);
+      background: rgba(250, 247, 242, 0.88);
+      backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--border);
       padding: 1rem 3rem;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 1rem;
+      transition: box-shadow 0.3s var(--ease);
     }
 
     .brand {
       text-decoration: none;
       color: var(--ink);
       font-family: 'Cormorant Garamond', serif;
-      font-size: 2rem;
+      font-size: 2.05rem;
       font-weight: 700;
-      letter-spacing: 3px;
+      letter-spacing: 4px;
+      transition: opacity 0.25s;
     }
+    .brand:hover { opacity: 0.72; }
 
-    .nav-controls { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
-
-    .user-chip {
-      font-size: 0.8rem;
-      background: var(--surface-alt);
-      border: 1px solid var(--border);
-      padding: 5px 12px;
-      border-radius: 999px;
-      color: var(--ink);
-    }
+    .nav-controls { display: flex; align-items: center; gap: 14px; }
 
     .pill-switch {
       display: flex;
@@ -143,17 +82,19 @@
     .pill-switch button {
       border: none;
       background: transparent;
-      padding: 6px 16px;
+      padding: 6px 18px;
       border-radius: 999px;
       font: inherit;
       font-size: 0.8rem;
       font-weight: 600;
       color: var(--muted);
       cursor: pointer;
+      transition: all 0.3s var(--ease);
     }
     .pill-switch button.active {
       background: var(--ink);
       color: #FAF7F2;
+      box-shadow: 0 4px 12px rgba(28, 25, 23, 0.16);
     }
 
     .cart-btn {
@@ -169,40 +110,80 @@
       display: none;
       align-items: center;
       gap: 8px;
+      transition: all 0.28s var(--ease);
     }
-    .cart-btn:hover { background: var(--ink); color: #FAF7F2; }
+    .cart-btn:hover { background: var(--ink); color: #FAF7F2; transform: translateY(-1px); }
     .cart-dot {
       background: var(--accent);
       color: #fff;
       font-size: 0.7rem;
       padding: 1px 7px;
       border-radius: 999px;
+      display: inline-block;
     }
+    .cart-dot.bump { animation: popBadge 0.35s var(--ease); }
 
-    .container { max-width: 1260px; margin: 0 auto; padding: 2.2rem 2rem 4rem; }
+    .container { max-width: 1260px; margin: 0 auto; padding: 2.2rem 2rem 4.5rem; }
 
+    /* Hero Editorial Boutique con Imagen */
     .hero-cliente {
       display: none;
-      grid-template-columns: 1.2fr 0.8fr;
+      position: relative;
+      border-radius: 26px;
+      overflow: hidden;
+      min-height: 310px;
+      margin-bottom: 2.8rem;
+      border: 1px solid var(--border);
+      background: #292524;
+      animation: fadeUp 0.55s var(--ease);
+    }
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0.48;
+      transition: transform 8s ease-out;
+    }
+    .hero-cliente:hover .hero-bg { transform: scale(1.05); }
+    .hero-overlay {
+      position: relative;
+      z-index: 2;
+      display: grid;
+      grid-template-columns: 1.25fr 0.85fr;
       gap: 2rem;
       align-items: center;
-      background: var(--surface-alt);
-      border: 1px solid var(--border);
-      border-radius: 24px;
-      padding: 2.5rem 3rem;
-      margin-bottom: 2.5rem;
+      padding: 3rem;
+      background: linear-gradient(90deg, rgba(28, 25, 23, 0.82) 0%, rgba(28, 25, 23, 0.38) 100%);
     }
-    .hero-cliente h2 { font-size: 2.6rem; line-height: 1.1; margin-bottom: 0.6rem; }
-    .hero-cliente p { color: var(--muted); font-size: 0.95rem; }
+    .hero-tag {
+      display: inline-block;
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 2.5px;
+      color: #F5D0C5;
+      margin-bottom: 0.6rem;
+      font-weight: 600;
+    }
+    .hero-cliente h2 {
+      font-size: 3rem;
+      line-height: 1.05;
+      color: #FAF7F2;
+      margin-bottom: 0.75rem;
+    }
+    .hero-cliente h2 em { font-style: italic; font-weight: 600; color: #F5D0C5; }
+    .hero-cliente p { color: #E7E5E4; font-size: 0.94rem; max-width: 440px; }
 
     .search-stack {
       display: flex;
       flex-direction: column;
       gap: 10px;
-      background: var(--surface);
-      padding: 1.25rem;
-      border-radius: 18px;
-      border: 1px solid var(--border);
+      background: rgba(250, 247, 242, 0.94);
+      backdrop-filter: blur(12px);
+      padding: 1.3rem;
+      border-radius: 20px;
+      box-shadow: 0 20px 35px rgba(0, 0, 0, 0.22);
     }
     .search-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 
@@ -211,25 +192,33 @@
       padding: 0.75rem 0.95rem;
       border: 1px solid var(--border);
       border-radius: 12px;
-      background: var(--bg);
+      background: var(--surface);
       font: inherit;
       font-size: 0.88rem;
       color: var(--ink);
       outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
     }
-    input:focus, select:focus { border-color: var(--accent); }
+    input:focus, select:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(180, 83, 42, 0.12);
+    }
 
+    /* Barra Admin */
     .admin-bar {
       display: flex;
       justify-content: space-between;
       align-items: center;
       flex-wrap: wrap;
       gap: 1.5rem;
-      padding-bottom: 1.8rem;
+      padding: 1.6rem 2rem;
       margin-bottom: 2.2rem;
-      border-bottom: 1px solid var(--border);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      animation: fadeUp 0.45s var(--ease);
     }
-    .admin-metrics { display: flex; gap: 2.5rem; }
+    .admin-metrics { display: flex; gap: 2.8rem; flex-wrap: wrap; }
     .metric-item span {
       display: block;
       font-size: 0.72rem;
@@ -239,11 +228,11 @@
     }
     .metric-item strong {
       font-family: 'Cormorant Garamond', serif;
-      font-size: 2rem;
+      font-size: 2.1rem;
     }
 
     .btn {
-      padding: 0.7rem 1.35rem;
+      padding: 0.72rem 1.4rem;
       border-radius: 999px;
       border: none;
       font: inherit;
@@ -254,14 +243,18 @@
       align-items: center;
       justify-content: center;
       gap: 6px;
+      transition: transform 0.2s var(--ease), background 0.2s, box-shadow 0.2s;
     }
+    .btn:active { transform: scale(0.96); }
     .btn-accent { background: var(--accent); color: #fff; }
-    .btn-accent:hover { background: var(--accent-hover); }
+    .btn-accent:hover { background: var(--accent-hover); box-shadow: 0 8px 18px rgba(180, 83, 42, 0.25); }
     .btn-ink { background: var(--ink); color: #FAF7F2; }
+    .btn-ink:hover { background: #292524; box-shadow: 0 8px 18px rgba(28, 25, 23, 0.2); }
     .btn-ghost { background: transparent; border: 1px solid var(--border); color: var(--ink); }
     .btn-ghost:hover { background: var(--surface-alt); }
     .btn-danger { background: #FEE2E2; color: var(--danger); }
-    .btn-sm { padding: 0.5rem 0.95rem; font-size: 0.78rem; }
+    .btn-danger:hover { background: #FECACA; }
+    .btn-sm { padding: 0.52rem 1rem; font-size: 0.78rem; }
 
     .catalog-head {
       display: flex;
@@ -269,34 +262,75 @@
       align-items: baseline;
       margin-bottom: 1.6rem;
     }
-    .catalog-head h3 { font-size: 1.9rem; }
+    .catalog-head h3 { font-size: 2rem; }
     .catalog-head span { font-size: 0.85rem; color: var(--muted); }
 
+    /* Tarjetas de Producto con Animaciones */
     .gallery-grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
-      gap: 2rem 1.6rem;
+      gap: 2.2rem 1.7rem;
     }
 
-    .item-card { display: flex; flex-direction: column; }
+    .item-card {
+      display: flex;
+      flex-direction: column;
+      opacity: 0;
+      animation: fadeUp 0.5s var(--ease) forwards;
+      transition: transform 0.35s var(--ease);
+    }
+    .item-card:hover { transform: translateY(-5px); }
+
     .item-media {
       position: relative;
-      aspect-ratio: 4 / 4.2;
-      border-radius: 20px;
+      aspect-ratio: 4 / 4.3;
+      border-radius: 22px;
       overflow: hidden;
       background: var(--surface-alt);
-      margin-bottom: 0.9rem;
+      margin-bottom: 0.95rem;
       cursor: pointer;
       border: 1px solid var(--border);
+      box-shadow: 0 6px 20px rgba(28, 25, 23, 0.04);
+      transition: box-shadow 0.35s var(--ease);
     }
-    .item-media img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.4s; }
-    .item-card:hover .item-media img { transform: scale(1.04); }
+    .item-card:hover .item-media { box-shadow: 0 18px 32px rgba(28, 25, 23, 0.12); }
+
+    .item-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.65s var(--ease);
+    }
+    .item-card:hover .item-media img { transform: scale(1.07); }
+
+    .quick-view-pill {
+      position: absolute;
+      bottom: 14px;
+      left: 50%;
+      transform: translateX(-50%) translateY(12px);
+      background: rgba(250, 247, 242, 0.95);
+      color: var(--ink);
+      padding: 6px 16px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.3s var(--ease);
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.14);
+      white-space: nowrap;
+    }
+    .item-media:hover .quick-view-pill {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
 
     .badge-float {
       position: absolute;
       top: 12px;
       left: 12px;
       background: rgba(250, 247, 242, 0.92);
+      backdrop-filter: blur(6px);
       padding: 4px 12px;
       border-radius: 999px;
       font-size: 0.72rem;
@@ -306,8 +340,8 @@
 
     .item-info { display: flex; flex-direction: column; gap: 0.4rem; flex: 1; }
     .item-topline { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
-    .item-name { font-family: 'Cormorant Garamond', serif; font-size: 1.4rem; font-weight: 700; }
-    .item-price { font-weight: 700; color: var(--accent); }
+    .item-name { font-family: 'Cormorant Garamond', serif; font-size: 1.45rem; font-weight: 700; }
+    .item-price { font-weight: 700; color: var(--accent); font-size: 1.02rem; }
     .item-sub { font-size: 0.84rem; color: var(--muted); }
     .item-attrs { display: flex; gap: 10px; font-size: 0.76rem; color: var(--muted); }
 
@@ -315,43 +349,56 @@
       margin-top: 0.5rem;
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 0.6rem 0.85rem;
+      border-radius: 14px;
+      padding: 0.65rem 0.9rem;
       font-size: 0.78rem;
+      transition: border-color 0.25s;
     }
+    .item-card:hover .review-box { border-color: #D6CCC2; }
     .review-head { display: flex; justify-content: space-between; color: var(--muted); font-weight: 600; margin-bottom: 2px; }
 
-    .item-actions { display: flex; gap: 8px; margin-top: auto; padding-top: 0.6rem; }
+    .item-actions { display: flex; gap: 8px; margin-top: auto; padding-top: 0.65rem; }
     .item-actions .grow { flex: 1; }
 
-    .backdrop, .drawer-wrap {
+    /* Modales con transición suave */
+    .backdrop {
       display: none;
       position: fixed;
       inset: 0;
-      background: rgba(28, 25, 23, 0.5);
-      backdrop-filter: blur(3px);
+      background: rgba(28, 25, 23, 0.52);
+      backdrop-filter: blur(4px);
       z-index: 100;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
     }
-    .backdrop { align-items: center; justify-content: center; padding: 1rem; }
     .modal-box {
       background: var(--surface);
       border: 1px solid var(--border);
       width: 100%;
       max-width: 480px;
-      border-radius: 22px;
-      padding: 1.8rem;
+      border-radius: 24px;
+      padding: 1.9rem;
       max-height: 90vh;
       overflow-y: auto;
+      animation: modalIn 0.3s var(--ease);
+      box-shadow: 0 25px 50px -12px rgba(28, 25, 23, 0.25);
     }
-    .modal-box h3 { font-size: 1.65rem; margin-bottom: 0.8rem; }
+    .modal-box h3 { font-size: 1.75rem; margin-bottom: 0.8rem; }
 
     .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
     .form-field { display: flex; flex-direction: column; gap: 4px; margin-bottom: 0.75rem; }
     .form-field.full { grid-column: 1 / -1; }
     .form-field label { font-size: 0.74rem; font-weight: 700; text-transform: uppercase; color: var(--muted); }
-    .modal-actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 1rem; }
+    .modal-actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 1.1rem; }
 
-    .detail-cover { width: 100%; height: 220px; object-fit: cover; border-radius: 14px; margin-bottom: 1rem; }
+    /* Selector de estrellas interactivo */
+    .star-picker { display: flex; gap: 6px; font-size: 1.6rem; cursor: pointer; user-select: none; }
+    .star-picker span { color: #D6D3D1; transition: transform 0.15s, color 0.15s; }
+    .star-picker span.active { color: var(--accent); }
+    .star-picker span:hover { transform: scale(1.18); }
+
+    .detail-cover { width: 100%; height: 240px; object-fit: cover; border-radius: 16px; margin-bottom: 1rem; }
     .detail-meta {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -366,16 +413,37 @@
     .all-reviews { list-style: none; display: flex; flex-direction: column; gap: 6px; max-height: 140px; overflow-y: auto; margin-top: 6px; }
     .all-reviews li { background: var(--bg); padding: 8px 10px; border-radius: 10px; font-size: 0.82rem; }
 
-    .drawer-wrap { justify-content: flex-end; z-index: 120; }
+    /* Drawer lateral de Bolsa deslizable */
+    .drawer-wrap {
+      position: fixed;
+      inset: 0;
+      background: rgba(28, 25, 23, 0);
+      backdrop-filter: blur(0px);
+      z-index: 120;
+      display: flex;
+      justify-content: flex-end;
+      pointer-events: none;
+      transition: background 0.35s var(--ease), backdrop-filter 0.35s var(--ease);
+    }
+    .drawer-wrap.open {
+      background: rgba(28, 25, 23, 0.5);
+      backdrop-filter: blur(3px);
+      pointer-events: auto;
+    }
     .drawer-panel {
       background: var(--bg);
       width: 100%;
-      max-width: 390px;
+      max-width: 400px;
       height: 100%;
       display: flex;
       flex-direction: column;
       border-left: 1px solid var(--border);
+      transform: translateX(100%);
+      transition: transform 0.38s var(--ease);
+      box-shadow: -12px 0 35px rgba(28, 25, 23, 0.14);
     }
+    .drawer-wrap.open .drawer-panel { transform: translateX(0); }
+
     .drawer-top, .drawer-bottom { padding: 1.4rem; border-bottom: 1px solid var(--border); }
     .drawer-top { display: flex; justify-content: space-between; align-items: center; }
     .drawer-bottom { border-top: 1px solid var(--border); border-bottom: none; background: var(--surface); }
@@ -386,14 +454,24 @@
       gap: 12px;
       background: var(--surface);
       padding: 10px;
-      border-radius: 12px;
+      border-radius: 14px;
       border: 1px solid var(--border);
       align-items: center;
+      animation: fadeUp 0.3s var(--ease);
     }
-    .bag-row img { width: 56px; height: 56px; border-radius: 8px; object-fit: cover; }
+    .bag-row img { width: 58px; height: 58px; border-radius: 10px; object-fit: cover; }
     .bag-qty { display: flex; align-items: center; gap: 8px; margin-top: 4px; }
-    .bag-qty button { width: 24px; height: 24px; border-radius: 999px; border: 1px solid var(--border); background: var(--bg); cursor: pointer; }
-    .bag-total { display: flex; justify-content: space-between; font-size: 1.1rem; font-weight: 700; margin-bottom: 0.9rem; }
+    .bag-qty button {
+      width: 24px;
+      height: 24px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    .bag-qty button:hover { background: var(--surface-alt); }
+    .bag-total { display: flex; justify-content: space-between; font-size: 1.15rem; font-weight: 700; margin-bottom: 0.9rem; }
 
     #toast {
       position: fixed;
@@ -402,93 +480,49 @@
       transform: translateX(-50%) translateY(90px);
       background: var(--ink);
       color: #FAF7F2;
-      padding: 10px 20px;
+      padding: 11px 22px;
       border-radius: 999px;
       font-size: 0.84rem;
       opacity: 0;
-      transition: all 0.25s;
+      transition: all 0.32s var(--ease);
       z-index: 200;
+      box-shadow: 0 12px 24px rgba(28, 25, 23, 0.22);
     }
     #toast.show { transform: translateX(-50%) translateY(0); opacity: 1; }
 
-    @media (max-width: 800px) {
+    @media (max-width: 820px) {
       header { padding: 1rem 1.2rem; }
-      .hero-cliente { grid-template-columns: 1fr; padding: 1.8rem; }
+      .hero-overlay { grid-template-columns: 1fr; padding: 2rem 1.5rem; }
+      .hero-cliente h2 { font-size: 2.3rem; }
     }
   </style>
 </head>
 <body>
 
-  <!-- PANTALLA DE INICIO DE SESIÓN -->
-  <section id="authScreen" class="auth-screen">
-    <div class="auth-card">
-      <div class="auth-logo">AURA</div>
-      <p class="auth-sub">Acceso con validación de rol en Supabase</p>
+  <header>
+    <a href="#" class="brand" onclick="event.preventDefault()">AURA</a>
 
-      <div class="auth-tabs">
-        <button id="btnTabLogin" class="active" onclick="cambiarTabAuth('login')">Iniciar sesión</button>
-        <button id="btnTabReg" onclick="cambiarTabAuth('registro')">Crear cuenta</button>
+    <div class="nav-controls">
+      <div class="pill-switch">
+        <button id="tabAdmin" class="active" onclick="setModo('admin')">Gestión</button>
+        <button id="tabCliente" onclick="setModo('cliente')">Boutique</button>
       </div>
-
-      <!-- Formulario Login -->
-      <form id="formLogin" onsubmit="iniciarSesion(event)">
-        <div class="form-field">
-          <label>Correo electrónico</label>
-          <input id="loginCorreo" type="email" required placeholder="tu@correo.com">
-        </div>
-        <button type="submit" class="btn btn-ink" style="width:100%; margin-top:0.4rem;">Entrar</button>
-      </form>
-
-      <!-- Formulario Registro -->
-      <form id="formRegistro" style="display:none;" onsubmit="registrarUsuario(event)">
-        <div class="form-field">
-          <label>Nombre completo</label>
-          <input id="regNombre" required placeholder="Ej. Ana López">
-        </div>
-        <div class="form-field">
-          <label>Correo electrónico</label>
-          <input id="regCorreo" type="email" required placeholder="ana@correo.com">
-        </div>
-        <button type="submit" class="btn btn-accent" style="width:100%; margin-top:0.4rem;">Registrarme como cliente</button>
-      </form>
-
-      <div class="quick-demo">
-        <span>Accesos rápidos (si ya existen en tu tabla usuarios):</span>
-        <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
-          <button type="button" class="btn btn-ghost btn-sm" onclick="loginRapido('admin@aura.com')">Entrar Admin</button>
-          <button type="button" class="btn btn-ghost btn-sm" onclick="loginRapido('cliente@aura.com')">Entrar Cliente</button>
-        </div>
-      </div>
+      <button id="btnBolsa" class="cart-btn" onclick="abrirBolsa()">
+        <span>Bolsa</span>
+        <span id="bagCount" class="cart-dot">0</span>
+      </button>
     </div>
-  </section>
+  </header>
 
-  <!-- INTERFAZ PRINCIPAL -->
-  <div id="appMain">
-    <header>
-      <a href="#" class="brand" onclick="event.preventDefault()">AURA</a>
-
-      <div class="nav-controls">
-        <span id="userChip" class="user-chip"></span>
-
-        <div id="switchVistas" class="pill-switch">
-          <button id="tabAdmin" class="active" onclick="setModo('admin')">Gestión</button>
-          <button id="tabCliente" onclick="setModo('cliente')">Boutique</button>
-        </div>
-
-        <button id="btnBolsa" class="cart-btn" onclick="abrirBolsa()">
-          <span>Bolsa</span>
-          <span id="bagCount" class="cart-dot">0</span>
-        </button>
-
-        <button class="btn btn-ghost btn-sm" onclick="cerrarSesion()">Salir</button>
-      </div>
-    </header>
-
-    <main class="container">
-      <section id="vistaClienteHero" class="hero-cliente">
+  <main class="container">
+    <!-- Hero Boutique con imagen de estudio -->
+    <section id="vistaClienteHero" class="hero-cliente">
+      <img class="hero-bg" src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=1400&q=80" alt="Boutique AURA">
+      <div class="hero-overlay">
         <div>
-          <h2>Catálogo AURA</h2>
-          <p>Consulta disponibilidad, detalles y opiniones de clientes antes de realizar tu pedido.</p>
+          <span class="hero-tag">Colección Curada</span>
+          <h2>Diseño esencial para <em>cada día</em></h2>
+          <p>Explora piezas disponibles en tiempo real, revisa sus detalles y comparte tu experiencia.</p>
         </div>
         <div class="search-stack">
           <input id="inputBuscar" type="text" oninput="filtrarCatalogo()" placeholder="Buscar producto o color...">
@@ -504,24 +538,25 @@
             </select>
           </div>
         </div>
-      </section>
-
-      <section id="vistaAdminBar" class="admin-bar">
-        <div class="admin-metrics">
-          <div class="metric-item"><span>Modelos</span><strong id="mModelos">0</strong></div>
-          <div class="metric-item"><span>Piezas en almacén</span><strong id="mPiezas">0</strong></div>
-          <div class="metric-item"><span>Valor inventario</span><strong id="mValor">$0</strong></div>
-        </div>
-        <button class="btn btn-accent" onclick="abrirModal('modalCrear', true)">+ Nuevo artículo</button>
-      </section>
-
-      <div class="catalog-head">
-        <h3 id="tituloSeccion">Inventario</h3>
-        <span id="conteoArticulos">0 piezas</span>
       </div>
-      <div id="galeriaProductos" class="gallery-grid"></div>
-    </main>
-  </div>
+    </section>
+
+    <!-- Barra Gestión Admin -->
+    <section id="vistaAdminBar" class="admin-bar">
+      <div class="admin-metrics">
+        <div class="metric-item"><span>Modelos</span><strong id="mModelos">0</strong></div>
+        <div class="metric-item"><span>Piezas en almacén</span><strong id="mPiezas">0</strong></div>
+        <div class="metric-item"><span>Valor inventario</span><strong id="mValor">$0</strong></div>
+      </div>
+      <button class="btn btn-accent" onclick="abrirModal('modalCrear', true)">+ Nuevo artículo</button>
+    </section>
+
+    <div class="catalog-head">
+      <h3 id="tituloSeccion">Inventario</h3>
+      <span id="conteoArticulos">0 piezas</span>
+    </div>
+    <div id="galeriaProductos" class="gallery-grid"></div>
+  </main>
 
   <!-- Modal Crear -->
   <div id="modalCrear" class="backdrop" onclick="if(event.target===this) cerrarModal('modalCrear')">
@@ -585,21 +620,22 @@
     </div>
   </div>
 
-  <!-- Modal Opinar -->
+  <!-- Modal Opinar con Estrellas Interactivas -->
   <div id="modalResena" class="backdrop" onclick="if(event.target===this) cerrarModal('modalResena')">
     <div class="modal-box">
       <h3>Escribir opinión</h3>
       <input type="hidden" id="resenaProdId">
-      <div class="form-field"><label>Nombre</label><input id="resenaCliente"></div>
+      <input type="hidden" id="resenaCalif" value="5">
+      <div class="form-field"><label>Nombre</label><input id="resenaCliente" value="Ana López"></div>
       <div class="form-field">
         <label>Calificación</label>
-        <select id="resenaCalif">
-          <option value="5">★★★★★ (5)</option>
-          <option value="4">★★★★☆ (4)</option>
-          <option value="3">★★★☆☆ (3)</option>
-          <option value="2">★★☆☆☆ (2)</option>
-          <option value="1">★☆☆☆☆ (1)</option>
-        </select>
+        <div id="starPicker" class="star-picker">
+          <span data-v="1" class="active" onclick="seleccionarEstrella(1)">★</span>
+          <span data-v="2" class="active" onclick="seleccionarEstrella(2)">★</span>
+          <span data-v="3" class="active" onclick="seleccionarEstrella(3)">★</span>
+          <span data-v="4" class="active" onclick="seleccionarEstrella(4)">★</span>
+          <span data-v="5" class="active" onclick="seleccionarEstrella(5)">★</span>
+        </div>
       </div>
       <div class="form-field"><label>Comentario</label><input id="resenaTexto" placeholder="Escribe tu reseña..."></div>
       <div class="modal-actions">
@@ -609,12 +645,12 @@
     </div>
   </div>
 
-  <!-- Bolsa -->
-  <div id="drawerBolsa" class="drawer-wrap" onclick="if(event.target===this) cerrarModal('drawerBolsa')">
+  <!-- Drawer Lateral Bolsa -->
+  <div id="drawerBolsa" class="drawer-wrap" onclick="if(event.target===this) cerrarBolsa()">
     <div class="drawer-panel">
       <div class="drawer-top">
         <h3>Tu Bolsa</h3>
-        <button class="btn btn-ghost btn-sm" onclick="cerrarModal('drawerBolsa')">Cerrar</button>
+        <button class="btn btn-ghost btn-sm" onclick="cerrarBolsa()">Cerrar</button>
       </div>
       <div id="bolsaLista" class="drawer-items"></div>
       <div class="drawer-bottom">
@@ -627,9 +663,9 @@
   <div id="toast"></div>
 
   <script>
+    const CLIENTE_ID = '22222222-2222-2222-2222-222222222222';
     const DEFAULT_IMG = 'https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=700&q=80';
-    let usuarioActivo = null;
-    let modoActual = 'cliente';
+    let modoActual = 'admin';
     let productosCache = [];
     let bolsa = [];
 
@@ -639,7 +675,7 @@
       const t = $('toast');
       t.textContent = msg;
       t.classList.add('show');
-      setTimeout(() => t.classList.remove('show'), 3200);
+      setTimeout(() => t.classList.remove('show'), 2800);
     }
 
     function abrirModal(id, resetForm = false) {
@@ -651,97 +687,12 @@
       $(id).style.display = 'none';
     }
 
-    /* Autenticación y Roles */
-    function cambiarTabAuth(tab) {
-      $('btnTabLogin').classList.toggle('active', tab === 'login');
-      $('btnTabReg').classList.toggle('active', tab === 'registro');
-      $('formLogin').style.display = tab === 'login' ? 'block' : 'none';
-      $('formRegistro').style.display = tab === 'registro' ? 'block' : 'none';
-    }
-
-    function loginRapido(correo) {
-      $('loginCorreo').value = correo;
-      iniciarSesion({ preventDefault: () => {} });
-    }
-
-    async function iniciarSesion(e) {
-      e.preventDefault();
-      try {
-        const correo = $('loginCorreo').value.trim();
-        const res = await fetch('/api/login', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ correo })
-        });
-        const texto = await res.text();
-        let data;
-        try { data = JSON.parse(texto); } catch {
-          return mostrarToast('El servidor aún no actualiza /api/login. Revisa Render.');
-        }
-
-        if (!res.ok) return mostrarToast(data.error || 'Error al iniciar sesión');
-        activarSesion(data.usuario);
-      } catch (err) {
-        mostrarToast('Error de conexión con el servidor');
-      }
-    }
-
-    async function registrarUsuario(e) {
-      e.preventDefault();
-      try {
-        const nombre = $('regNombre').value.trim();
-        const correo = $('regCorreo').value.trim();
-        const res = await fetch('/api/registro', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ nombre, correo })
-        });
-        const texto = await res.text();
-        let data;
-        try { data = JSON.parse(texto); } catch {
-          return mostrarToast('El servidor aún no actualiza /api/registro. Revisa Render.');
-        }
-
-        if (!res.ok) return mostrarToast(data.error || 'No se pudo registrar');
-        mostrarToast('Cuenta creada correctamente');
-        activarSesion(data.usuario);
-      } catch (err) {
-        mostrarToast('Error de conexión con el servidor');
-      }
-    }
-
-    function activarSesion(user) {
-      usuarioActivo = user;
-      localStorage.setItem('aura_user', JSON.stringify(user));
-
-      $('authScreen').style.display = 'none';
-      $('appMain').style.display = 'block';
-      $('userChip').textContent = `${user.nombre} (${user.rol})`;
-
-      const esAdmin = user.rol === 'admin';
-      $('switchVistas').style.display = esAdmin ? 'flex' : 'none';
-      setModo(esAdmin ? 'admin' : 'cliente');
-      cargarProductos();
-    }
-
-    function cerrarSesion() {
-      usuarioActivo = null;
-      bolsa = [];
-      localStorage.removeItem('aura_user');
-      $('appMain').style.display = 'none';
-      $('authScreen').style.display = 'flex';
-      $('loginCorreo').value = '';
-    }
-
     function setModo(modo) {
-      if (modo === 'admin' && usuarioActivo?.rol !== 'admin') {
-        return mostrarToast('Solo administradores pueden acceder a Gestión');
-      }
       modoActual = modo;
       $('tabAdmin').classList.toggle('active', modo === 'admin');
       $('tabCliente').classList.toggle('active', modo === 'cliente');
       $('vistaAdminBar').style.display = modo === 'admin' ? 'flex' : 'none';
-      $('vistaClienteHero').style.display = modo === 'cliente' ? 'grid' : 'none';
+      $('vistaClienteHero').style.display = modo === 'cliente' ? 'block' : 'none';
       $('btnBolsa').style.display = modo === 'cliente' ? 'flex' : 'none';
       $('tituloSeccion').textContent = modo === 'admin' ? 'Inventario' : 'Catálogo';
       filtrarCatalogo();
@@ -774,17 +725,19 @@
       if (orden === 'mayor') lista.sort((a, b) => Number(b.precio) - Number(a.precio));
 
       $('conteoArticulos').textContent = `${lista.length} pieza(s)`;
-      $('galeriaProductos').innerHTML = lista.map(p => {
+      $('galeriaProductos').innerHTML = lista.map((p, idx) => {
         const img = p.ficha.fotos?.[0] || DEFAULT_IMG;
         const agotado = p.stock <= 0;
         const resenas = p.comentarios || [];
         const ultima = resenas[resenas.length - 1];
+        const delay = Math.min(idx * 55, 450);
 
         return `
-          <article class="item-card">
+          <article class="item-card" style="animation-delay:${delay}ms;">
             <div class="item-media" onclick="abrirDetalle('${p.producto_id}')">
               <img src="${img}" alt="${p.nombre}" onerror="this.src='${DEFAULT_IMG}'">
               <span class="badge-float ${agotado ? 'sold-out' : ''}">${agotado ? 'Agotado' : `${p.stock} disp.`}</span>
+              <span class="quick-view-pill">Vista rápida</span>
             </div>
             <div class="item-info">
               <div class="item-topline">
@@ -836,7 +789,7 @@
       };
       const res = await fetch('/api/productos', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json', 'x-rol': usuarioActivo.rol },
+        headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(body)
       });
       if (res.ok) {
@@ -852,7 +805,7 @@
     function abrirEditar(id) {
       const p = productosCache.find(item => item.producto_id === id);
       if (!p) return;
-      $('editId').value = p.producto_id;
+      $('editId').value = id;
       $('editPrecio').value = p.precio;
       $('editStock').value = p.stock;
       $('editDesc').value = p.ficha.descripcion || '';
@@ -863,7 +816,7 @@
       const id = $('editId').value;
       const res = await fetch(`/api/productos/${id}`, {
         method: 'PUT',
-        headers: { 'Content-Type': 'application/json', 'x-rol': usuarioActivo.rol },
+        headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           precio: $('editPrecio').value,
           stock: $('editStock').value,
@@ -879,10 +832,7 @@
 
     async function eliminarProducto(id) {
       if (!confirm('¿Eliminar este artículo?')) return;
-      const res = await fetch(`/api/productos/${id}`, {
-        method: 'DELETE',
-        headers: { 'x-rol': usuarioActivo.rol }
-      });
+      const res = await fetch(`/api/productos/${id}`, { method: 'DELETE' });
       if (res.ok) {
         mostrarToast('Artículo eliminado');
         cargarProductos();
@@ -912,10 +862,17 @@
       abrirModal('modalDetalle');
     }
 
+    function seleccionarEstrella(valor) {
+      $('resenaCalif').value = valor;
+      document.querySelectorAll('#starPicker span').forEach(s => {
+        s.classList.toggle('active', Number(s.dataset.v) <= valor);
+      });
+    }
+
     function abrirResena(id) {
       $('resenaProdId').value = id;
-      $('resenaCliente').value = usuarioActivo?.nombre || 'Cliente';
       $('resenaTexto').value = '';
+      seleccionarEstrella(5);
       abrirModal('modalResena');
     }
 
@@ -959,6 +916,10 @@
         });
       }
       actualizarBolsa();
+      const dot = $('bagCount');
+      dot.classList.remove('bump');
+      void dot.offsetWidth;
+      dot.classList.add('bump');
       mostrarToast(`"${prod.nombre}" añadido a la bolsa`);
     }
 
@@ -1014,7 +975,11 @@
 
     function abrirBolsa() {
       actualizarBolsa();
-      abrirModal('drawerBolsa');
+      $('drawerBolsa').classList.add('open');
+    }
+
+    function cerrarBolsa() {
+      $('drawerBolsa').classList.remove('open');
     }
 
     async function finalizarPedido() {
@@ -1028,28 +993,21 @@
           await fetch('/api/comprar', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({
-              producto_id: item.producto_id,
-              usuario_id: usuarioActivo.usuario_id
-            })
+            body: JSON.stringify({ producto_id: item.producto_id, usuario_id: CLIENTE_ID })
           });
         }
       }
 
       bolsa = [];
       actualizarBolsa();
-      cerrarModal('drawerBolsa');
+      cerrarBolsa();
       btn.disabled = false;
       btn.textContent = 'Finalizar pedido';
       mostrarToast('Pedido confirmado');
       cargarProductos();
     }
 
-    // Restaurar sesión si ya había iniciado
-    const sesionGuardada = localStorage.getItem('aura_user');
-    if (sesionGuardada) {
-      activarSesion(JSON.parse(sesionGuardada));
-    }
+    cargarProductos();
   </script>
 </body>
 </html>
