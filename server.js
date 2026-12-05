@@ -11,13 +11,11 @@ app.use(cors());
 app.use(express.json());
 app.use(express.static(path.join(__dirname, 'public')));
 
-// 1. Conexión a Supabase (PostgreSQL)
 const supabase = createClient(
   process.env.SUPABASE_URL,
   process.env.SUPABASE_SERVICE_KEY
 );
 
-// 2. Conexión a Firebase Firestore (Local o Secret File en Render)
 const renderSecretPath = '/etc/secrets/firebase-key.json';
 const localKeyPath = path.join(__dirname, 'firebase-key.json');
 const serviceAccountPath = fs.existsSync(renderSecretPath) ? renderSecretPath : localKeyPath;
@@ -30,7 +28,6 @@ if (!admin.apps.length) {
 }
 const db = admin.firestore();
 
-// Middleware de seguridad por rol
 function soloAdmin(req, res, next) {
   const rol = req.headers['x-rol'];
   if (rol !== 'admin') {
@@ -39,9 +36,6 @@ function soloAdmin(req, res, next) {
   next();
 }
 
-// ==================== AUTENTICACIÓN Y ROLES ====================
-
-// Iniciar sesión consultando la tabla usuarios en Supabase
 app.post('/api/login', async (req, res) => {
   try {
     const { correo } = req.body;
@@ -63,7 +57,6 @@ app.post('/api/login', async (req, res) => {
   }
 });
 
-// Registrar nuevo cliente en Supabase
 app.post('/api/registro', async (req, res) => {
   try {
     const { nombre, correo } = req.body;
@@ -94,9 +87,6 @@ app.post('/api/registro', async (req, res) => {
   }
 });
 
-// ==================== CRUD HÍBRIDO (SQL + NOSQL) ====================
-
-// LEER: Combina productos (Supabase) + fichas y reseñas (Firestore)
 app.get('/api/productos', async (req, res) => {
   try {
     const { data: productos, error } = await supabase
@@ -126,7 +116,6 @@ app.get('/api/productos', async (req, res) => {
   }
 });
 
-// CREAR: Inserta en Supabase y crea ficha en Firestore (Solo Admin)
 app.post('/api/productos', soloAdmin, async (req, res) => {
   try {
     const { producto_id, nombre, precio, stock, descripcion, color, garantia, foto } = req.body;
@@ -157,7 +146,6 @@ app.post('/api/productos', soloAdmin, async (req, res) => {
   }
 });
 
-// ACTUALIZAR: Actualiza precio/stock en Supabase y descripción en Firestore (Solo Admin)
 app.put('/api/productos/:id', soloAdmin, async (req, res) => {
   try {
     const { id } = req.params;
@@ -181,7 +169,6 @@ app.put('/api/productos/:id', soloAdmin, async (req, res) => {
   }
 });
 
-// ELIMINAR: Borra en Supabase y limpia documentos en Firestore (Solo Admin)
 app.delete('/api/productos/:id', soloAdmin, async (req, res) => {
   try {
     const { id } = req.params;
@@ -202,7 +189,6 @@ app.delete('/api/productos/:id', soloAdmin, async (req, res) => {
   }
 });
 
-// COMPRAR: Descuenta stock y registra venta + detalle_venta en Supabase
 app.post('/api/comprar', async (req, res) => {
   try {
     const { producto_id, usuario_id } = req.body;
@@ -253,7 +239,6 @@ app.post('/api/comprar', async (req, res) => {
   }
 });
 
-// RESEÑAR: Agrega comentario al arreglo en Firestore con arrayUnion
 app.post('/api/resenas/:id', async (req, res) => {
   try {
     const { id } = req.params;
@@ -274,6 +259,6 @@ app.post('/api/resenas/:id', async (req, res) => {
 });
 
 const PORT = process.env.PORT || 3000;
-app.listen(PORT, () => {
+app.listen(PORT, '0.0.0.0', () => {
   console.log(`Servidor AURA corriendo en puerto ${PORT}`);
 });
