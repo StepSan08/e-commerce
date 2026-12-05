@@ -3,19 +3,22 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>AURA</title>
+  <title>AURA — Maison & Concept Store</title>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg: #FAF7F2;
+      --bg: #F5F6F3;
       --surface: #FFFFFF;
-      --surface-alt: #F3EDE4;
-      --ink: #1C1917;
-      --muted: #78716C;
-      --accent: #B4532A;
-      --accent-hover: #96411E;
-      --border: #E7E0D6;
-      --danger: #B91C1C;
+      --surface-alt: #E9EDE8;
+      --forest-deep: #0E2018;
+      --forest: #173327;
+      --forest-soft: #244A39;
+      --gold: #B69149;
+      --gold-light: #DFC48C;
+      --ink: #141F1A;
+      --muted: #5C6B63;
+      --border: #D8E0D9;
+      --danger: #9B2226;
       --ease: cubic-bezier(0.22, 1, 0.36, 1);
     }
 
@@ -24,13 +27,12 @@
       font-family: 'DM Sans', sans-serif;
       background: var(--bg);
       color: var(--ink);
-      line-height: 1.5;
+      line-height: 1.55;
       overflow-x: hidden;
     }
 
-    h1, h2, h3 { font-family: 'Cormorant Garamond', serif; }
+    h1, h2, h3, h4 { font-family: 'Cormorant Garamond', serif; }
 
-    /* Animaciones clave */
     @keyframes fadeUp {
       from { opacity: 0; transform: translateY(18px); }
       to { opacity: 1; transform: translateY(0); }
@@ -45,39 +47,43 @@
       to { opacity: 1; transform: translateY(0) scale(1); }
     }
 
+    /* Encabezado Verde Bosque Profundo */
     header {
       position: sticky;
       top: 0;
       z-index: 50;
-      background: rgba(250, 247, 242, 0.88);
+      background: rgba(14, 32, 24, 0.96);
       backdrop-filter: blur(12px);
-      border-bottom: 1px solid var(--border);
+      border-bottom: 1px solid rgba(182, 145, 73, 0.28);
       padding: 1rem 3rem;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      transition: box-shadow 0.3s var(--ease);
     }
 
+    .brand-wrap { display: flex; align-items: baseline; gap: 12px; text-decoration: none; }
     .brand {
-      text-decoration: none;
-      color: var(--ink);
+      color: #F6F7F4;
       font-family: 'Cormorant Garamond', serif;
-      font-size: 2.05rem;
+      font-size: 2.1rem;
       font-weight: 700;
-      letter-spacing: 4px;
-      transition: opacity 0.25s;
+      letter-spacing: 5px;
     }
-    .brand:hover { opacity: 0.72; }
+    .brand-sub {
+      font-size: 0.68rem;
+      text-transform: uppercase;
+      letter-spacing: 2.5px;
+      color: var(--gold-light);
+    }
 
     .nav-controls { display: flex; align-items: center; gap: 14px; }
 
     .pill-switch {
       display: flex;
-      background: var(--surface-alt);
+      background: rgba(255, 255, 255, 0.08);
       padding: 4px;
       border-radius: 999px;
-      border: 1px solid var(--border);
+      border: 1px solid rgba(223, 196, 140, 0.25);
     }
     .pill-switch button {
       border: none;
@@ -87,20 +93,20 @@
       font: inherit;
       font-size: 0.8rem;
       font-weight: 600;
-      color: var(--muted);
+      color: #C7D1CB;
       cursor: pointer;
       transition: all 0.3s var(--ease);
     }
     .pill-switch button.active {
-      background: var(--ink);
-      color: #FAF7F2;
-      box-shadow: 0 4px 12px rgba(28, 25, 23, 0.16);
+      background: var(--gold);
+      color: var(--forest-deep);
+      box-shadow: 0 4px 14px rgba(182, 145, 73, 0.35);
     }
 
     .cart-btn {
       background: transparent;
-      border: 1px solid var(--ink);
-      color: var(--ink);
+      border: 1px solid var(--gold-light);
+      color: #F6F7F4;
       padding: 7px 18px;
       border-radius: 999px;
       font: inherit;
@@ -112,30 +118,33 @@
       gap: 8px;
       transition: all 0.28s var(--ease);
     }
-    .cart-btn:hover { background: var(--ink); color: #FAF7F2; transform: translateY(-1px); }
+    .cart-btn:hover { background: var(--gold); color: var(--forest-deep); transform: translateY(-1px); }
     .cart-dot {
-      background: var(--accent);
-      color: #fff;
-      font-size: 0.7rem;
+      background: var(--gold);
+      color: var(--forest-deep);
+      font-size: 0.72rem;
+      font-weight: 700;
       padding: 1px 7px;
       border-radius: 999px;
       display: inline-block;
     }
+    .cart-btn:hover .cart-dot { background: var(--forest-deep); color: var(--gold-light); }
     .cart-dot.bump { animation: popBadge 0.35s var(--ease); }
 
-    .container { max-width: 1260px; margin: 0 auto; padding: 2.2rem 2rem 4.5rem; }
+    .container { max-width: 1260px; margin: 0 auto; padding: 2.4rem 2rem 4.5rem; }
 
-    /* Hero Editorial Boutique con Imagen */
+    /* Hero Editorial Verde Esmeralda */
     .hero-cliente {
       display: none;
       position: relative;
       border-radius: 26px;
       overflow: hidden;
-      min-height: 310px;
+      min-height: 320px;
       margin-bottom: 2.8rem;
-      border: 1px solid var(--border);
-      background: #292524;
+      border: 1px solid rgba(182, 145, 73, 0.35);
+      background: var(--forest-deep);
       animation: fadeUp 0.55s var(--ease);
+      box-shadow: 0 24px 48px -18px rgba(14, 32, 24, 0.32);
     }
     .hero-bg {
       position: absolute;
@@ -143,7 +152,7 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
-      opacity: 0.48;
+      opacity: 0.34;
       transition: transform 8s ease-out;
     }
     .hero-cliente:hover .hero-bg { transform: scale(1.05); }
@@ -154,36 +163,37 @@
       grid-template-columns: 1.25fr 0.85fr;
       gap: 2rem;
       align-items: center;
-      padding: 3rem;
-      background: linear-gradient(90deg, rgba(28, 25, 23, 0.82) 0%, rgba(28, 25, 23, 0.38) 100%);
+      padding: 3.2rem;
+      background: linear-gradient(100deg, rgba(14, 32, 24, 0.92) 0%, rgba(23, 51, 39, 0.68) 100%);
     }
     .hero-tag {
       display: inline-block;
       font-size: 0.72rem;
       text-transform: uppercase;
-      letter-spacing: 2.5px;
-      color: #F5D0C5;
-      margin-bottom: 0.6rem;
+      letter-spacing: 3px;
+      color: var(--gold-light);
+      margin-bottom: 0.7rem;
       font-weight: 600;
     }
     .hero-cliente h2 {
-      font-size: 3rem;
+      font-size: 3.1rem;
       line-height: 1.05;
-      color: #FAF7F2;
-      margin-bottom: 0.75rem;
+      color: #F6F7F4;
+      margin-bottom: 0.8rem;
     }
-    .hero-cliente h2 em { font-style: italic; font-weight: 600; color: #F5D0C5; }
-    .hero-cliente p { color: #E7E5E4; font-size: 0.94rem; max-width: 440px; }
+    .hero-cliente h2 em { font-style: italic; font-weight: 600; color: var(--gold-light); }
+    .hero-cliente p { color: #D4DDD7; font-size: 0.95rem; max-width: 450px; }
 
     .search-stack {
       display: flex;
       flex-direction: column;
       gap: 10px;
-      background: rgba(250, 247, 242, 0.94);
+      background: rgba(245, 246, 243, 0.96);
       backdrop-filter: blur(12px);
-      padding: 1.3rem;
+      padding: 1.35rem;
       border-radius: 20px;
-      box-shadow: 0 20px 35px rgba(0, 0, 0, 0.22);
+      border: 1px solid rgba(182, 145, 73, 0.3);
+      box-shadow: 0 20px 35px rgba(0, 0, 0, 0.25);
     }
     .search-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 
@@ -200,39 +210,49 @@
       transition: border-color 0.2s, box-shadow 0.2s;
     }
     input:focus, select:focus {
-      border-color: var(--accent);
-      box-shadow: 0 0 0 3px rgba(180, 83, 42, 0.12);
+      border-color: var(--forest);
+      box-shadow: 0 0 0 3px rgba(23, 51, 39, 0.12);
+    }
+    input[readonly] {
+      background: var(--surface-alt);
+      color: var(--forest);
+      font-weight: 700;
+      cursor: default;
     }
 
-    /* Barra Admin */
+    /* Barra Gestión Admin */
     .admin-bar {
       display: flex;
       justify-content: space-between;
       align-items: center;
       flex-wrap: wrap;
       gap: 1.5rem;
-      padding: 1.6rem 2rem;
-      margin-bottom: 2.2rem;
-      background: var(--surface);
-      border: 1px solid var(--border);
+      padding: 1.8rem 2.2rem;
+      margin-bottom: 2.4rem;
+      background: linear-gradient(135deg, var(--forest-deep) 0%, var(--forest) 100%);
+      color: #F6F7F4;
+      border: 1px solid rgba(182, 145, 73, 0.35);
       border-radius: 22px;
       animation: fadeUp 0.45s var(--ease);
+      box-shadow: 0 18px 36px -16px rgba(14, 32, 24, 0.35);
     }
-    .admin-metrics { display: flex; gap: 2.8rem; flex-wrap: wrap; }
+    .admin-metrics { display: flex; gap: 3rem; flex-wrap: wrap; }
     .metric-item span {
       display: block;
       font-size: 0.72rem;
       text-transform: uppercase;
-      letter-spacing: 1px;
-      color: var(--muted);
+      letter-spacing: 1.4px;
+      color: var(--gold-light);
     }
     .metric-item strong {
       font-family: 'Cormorant Garamond', serif;
-      font-size: 2.1rem;
+      font-size: 2.2rem;
+      color: #FFFFFF;
     }
 
+    /* Botones */
     .btn {
-      padding: 0.72rem 1.4rem;
+      padding: 0.74rem 1.45rem;
       border-radius: 999px;
       border: none;
       font: inherit;
@@ -246,26 +266,28 @@
       transition: transform 0.2s var(--ease), background 0.2s, box-shadow 0.2s;
     }
     .btn:active { transform: scale(0.96); }
-    .btn-accent { background: var(--accent); color: #fff; }
-    .btn-accent:hover { background: var(--accent-hover); box-shadow: 0 8px 18px rgba(180, 83, 42, 0.25); }
-    .btn-ink { background: var(--ink); color: #FAF7F2; }
-    .btn-ink:hover { background: #292524; box-shadow: 0 8px 18px rgba(28, 25, 23, 0.2); }
+    .btn-gold { background: var(--gold); color: var(--forest-deep); font-weight: 700; }
+    .btn-gold:hover { background: var(--gold-light); box-shadow: 0 8px 20px rgba(182, 145, 73, 0.32); }
+    .btn-forest { background: var(--forest); color: #F6F7F4; }
+    .btn-forest:hover { background: var(--forest-soft); box-shadow: 0 8px 18px rgba(23, 51, 39, 0.24); }
     .btn-ghost { background: transparent; border: 1px solid var(--border); color: var(--ink); }
-    .btn-ghost:hover { background: var(--surface-alt); }
-    .btn-danger { background: #FEE2E2; color: var(--danger); }
-    .btn-danger:hover { background: #FECACA; }
-    .btn-sm { padding: 0.52rem 1rem; font-size: 0.78rem; }
+    .btn-ghost:hover { background: var(--surface-alt); border-color: var(--forest); }
+    .btn-danger { background: #FDE8E8; color: var(--danger); }
+    .btn-danger:hover { background: #FBD5D5; }
+    .btn-sm { padding: 0.52rem 1.05rem; font-size: 0.78rem; }
 
     .catalog-head {
       display: flex;
       justify-content: space-between;
       align-items: baseline;
-      margin-bottom: 1.6rem;
+      margin-bottom: 1.7rem;
+      padding-bottom: 0.7rem;
+      border-bottom: 1px solid var(--border);
     }
-    .catalog-head h3 { font-size: 2rem; }
-    .catalog-head span { font-size: 0.85rem; color: var(--muted); }
+    .catalog-head h3 { font-size: 2.1rem; color: var(--forest-deep); }
+    .catalog-head span { font-size: 0.85rem; color: var(--muted); font-weight: 500; }
 
-    /* Tarjetas de Producto con Animaciones */
+    /* Tarjetas de Producto */
     .gallery-grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
@@ -275,26 +297,29 @@
     .item-card {
       display: flex;
       flex-direction: column;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 0.85rem;
       opacity: 0;
       animation: fadeUp 0.5s var(--ease) forwards;
-      transition: transform 0.35s var(--ease);
+      transition: transform 0.35s var(--ease), box-shadow 0.35s var(--ease), border-color 0.35s;
     }
-    .item-card:hover { transform: translateY(-5px); }
+    .item-card:hover {
+      transform: translateY(-6px);
+      border-color: rgba(182, 145, 73, 0.55);
+      box-shadow: 0 20px 36px -14px rgba(14, 32, 24, 0.16);
+    }
 
     .item-media {
       position: relative;
-      aspect-ratio: 4 / 4.3;
-      border-radius: 22px;
+      aspect-ratio: 4 / 4.2;
+      border-radius: 16px;
       overflow: hidden;
       background: var(--surface-alt);
       margin-bottom: 0.95rem;
       cursor: pointer;
-      border: 1px solid var(--border);
-      box-shadow: 0 6px 20px rgba(28, 25, 23, 0.04);
-      transition: box-shadow 0.35s var(--ease);
     }
-    .item-card:hover .item-media { box-shadow: 0 18px 32px rgba(28, 25, 23, 0.12); }
-
     .item-media img {
       width: 100%;
       height: 100%;
@@ -308,16 +333,17 @@
       bottom: 14px;
       left: 50%;
       transform: translateX(-50%) translateY(12px);
-      background: rgba(250, 247, 242, 0.95);
-      color: var(--ink);
+      background: rgba(14, 32, 24, 0.92);
+      color: var(--gold-light);
+      border: 1px solid rgba(223, 196, 140, 0.4);
       padding: 6px 16px;
       border-radius: 999px;
-      font-size: 0.76rem;
+      font-size: 0.75rem;
       font-weight: 600;
+      letter-spacing: 0.5px;
       opacity: 0;
       pointer-events: none;
       transition: all 0.3s var(--ease);
-      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.14);
       white-space: nowrap;
     }
     .item-media:hover .quick-view-pill {
@@ -329,43 +355,54 @@
       position: absolute;
       top: 12px;
       left: 12px;
-      background: rgba(250, 247, 242, 0.92);
+      background: rgba(255, 255, 255, 0.92);
+      color: var(--forest-deep);
       backdrop-filter: blur(6px);
       padding: 4px 12px;
       border-radius: 999px;
       font-size: 0.72rem;
       font-weight: 700;
     }
-    .badge-float.sold-out { background: var(--ink); color: #FAF7F2; }
+    .badge-float.sold-out { background: var(--forest-deep); color: var(--gold-light); }
 
-    .item-info { display: flex; flex-direction: column; gap: 0.4rem; flex: 1; }
+    .sku-pill {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      background: rgba(14, 32, 24, 0.75);
+      color: #F6F7F4;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.68rem;
+      letter-spacing: 0.8px;
+    }
+
+    .item-info { display: flex; flex-direction: column; gap: 0.4rem; flex: 1; padding: 0 0.25rem 0.25rem; }
     .item-topline { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
-    .item-name { font-family: 'Cormorant Garamond', serif; font-size: 1.45rem; font-weight: 700; }
-    .item-price { font-weight: 700; color: var(--accent); font-size: 1.02rem; }
+    .item-name { font-size: 1.48rem; font-weight: 700; color: var(--forest-deep); }
+    .item-price { font-weight: 700; color: var(--gold); font-size: 1.05rem; }
     .item-sub { font-size: 0.84rem; color: var(--muted); }
     .item-attrs { display: flex; gap: 10px; font-size: 0.76rem; color: var(--muted); }
 
     .review-box {
       margin-top: 0.5rem;
-      background: var(--surface);
+      background: var(--bg);
       border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 0.65rem 0.9rem;
+      border-radius: 12px;
+      padding: 0.65rem 0.85rem;
       font-size: 0.78rem;
-      transition: border-color 0.25s;
     }
-    .item-card:hover .review-box { border-color: #D6CCC2; }
-    .review-head { display: flex; justify-content: space-between; color: var(--muted); font-weight: 600; margin-bottom: 2px; }
+    .review-head { display: flex; justify-content: space-between; color: var(--forest); font-weight: 600; margin-bottom: 2px; }
 
-    .item-actions { display: flex; gap: 8px; margin-top: auto; padding-top: 0.65rem; }
+    .item-actions { display: flex; gap: 8px; margin-top: auto; padding-top: 0.75rem; }
     .item-actions .grow { flex: 1; }
 
-    /* Modales con transición suave */
+    /* Modales */
     .backdrop {
       display: none;
       position: fixed;
       inset: 0;
-      background: rgba(28, 25, 23, 0.52);
+      background: rgba(14, 32, 24, 0.62);
       backdrop-filter: blur(4px);
       z-index: 100;
       align-items: center;
@@ -374,7 +411,7 @@
     }
     .modal-box {
       background: var(--surface);
-      border: 1px solid var(--border);
+      border: 1px solid rgba(182, 145, 73, 0.35);
       width: 100%;
       max-width: 480px;
       border-radius: 24px;
@@ -382,20 +419,19 @@
       max-height: 90vh;
       overflow-y: auto;
       animation: modalIn 0.3s var(--ease);
-      box-shadow: 0 25px 50px -12px rgba(28, 25, 23, 0.25);
+      box-shadow: 0 25px 50px -12px rgba(14, 32, 24, 0.35);
     }
-    .modal-box h3 { font-size: 1.75rem; margin-bottom: 0.8rem; }
+    .modal-box h3 { font-size: 1.8rem; color: var(--forest-deep); margin-bottom: 0.85rem; }
 
     .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
     .form-field { display: flex; flex-direction: column; gap: 4px; margin-bottom: 0.75rem; }
     .form-field.full { grid-column: 1 / -1; }
-    .form-field label { font-size: 0.74rem; font-weight: 700; text-transform: uppercase; color: var(--muted); }
+    .form-field label { font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.6px; color: var(--muted); }
     .modal-actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 1.1rem; }
 
-    /* Selector de estrellas interactivo */
-    .star-picker { display: flex; gap: 6px; font-size: 1.6rem; cursor: pointer; user-select: none; }
-    .star-picker span { color: #D6D3D1; transition: transform 0.15s, color 0.15s; }
-    .star-picker span.active { color: var(--accent); }
+    .star-picker { display: flex; gap: 6px; font-size: 1.65rem; cursor: pointer; user-select: none; }
+    .star-picker span { color: #D3DBD5; transition: transform 0.15s, color 0.15s; }
+    .star-picker span.active { color: var(--gold); }
     .star-picker span:hover { transform: scale(1.18); }
 
     .detail-cover { width: 100%; height: 240px; object-fit: cover; border-radius: 16px; margin-bottom: 1rem; }
@@ -413,11 +449,11 @@
     .all-reviews { list-style: none; display: flex; flex-direction: column; gap: 6px; max-height: 140px; overflow-y: auto; margin-top: 6px; }
     .all-reviews li { background: var(--bg); padding: 8px 10px; border-radius: 10px; font-size: 0.82rem; }
 
-    /* Drawer lateral de Bolsa deslizable */
+    /* Drawer Lateral Bolsa */
     .drawer-wrap {
       position: fixed;
       inset: 0;
-      background: rgba(28, 25, 23, 0);
+      background: rgba(14, 32, 24, 0);
       backdrop-filter: blur(0px);
       z-index: 120;
       display: flex;
@@ -426,7 +462,7 @@
       transition: background 0.35s var(--ease), backdrop-filter 0.35s var(--ease);
     }
     .drawer-wrap.open {
-      background: rgba(28, 25, 23, 0.5);
+      background: rgba(14, 32, 24, 0.58);
       backdrop-filter: blur(3px);
       pointer-events: auto;
     }
@@ -437,16 +473,23 @@
       height: 100%;
       display: flex;
       flex-direction: column;
-      border-left: 1px solid var(--border);
+      border-left: 1px solid rgba(182, 145, 73, 0.35);
       transform: translateX(100%);
       transition: transform 0.38s var(--ease);
-      box-shadow: -12px 0 35px rgba(28, 25, 23, 0.14);
+      box-shadow: -12px 0 35px rgba(14, 32, 24, 0.25);
     }
     .drawer-wrap.open .drawer-panel { transform: translateX(0); }
 
-    .drawer-top, .drawer-bottom { padding: 1.4rem; border-bottom: 1px solid var(--border); }
-    .drawer-top { display: flex; justify-content: space-between; align-items: center; }
-    .drawer-bottom { border-top: 1px solid var(--border); border-bottom: none; background: var(--surface); }
+    .drawer-top {
+      padding: 1.4rem;
+      background: var(--forest-deep);
+      color: #F6F7F4;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .drawer-top h3 { font-size: 1.65rem; color: var(--gold-light); }
+    .drawer-bottom { padding: 1.4rem; border-top: 1px solid var(--border); background: var(--surface); }
     .drawer-items { flex: 1; overflow-y: auto; padding: 1.4rem; display: flex; flex-direction: column; gap: 0.9rem; }
 
     .bag-row {
@@ -468,30 +511,31 @@
       border: 1px solid var(--border);
       background: var(--bg);
       cursor: pointer;
-      transition: background 0.2s;
     }
-    .bag-qty button:hover { background: var(--surface-alt); }
-    .bag-total { display: flex; justify-content: space-between; font-size: 1.15rem; font-weight: 700; margin-bottom: 0.9rem; }
+    .bag-total { display: flex; justify-content: space-between; font-size: 1.15rem; font-weight: 700; margin-bottom: 0.9rem; color: var(--forest-deep); }
 
     #toast {
       position: fixed;
       bottom: 24px;
       left: 50%;
       transform: translateX(-50%) translateY(90px);
-      background: var(--ink);
-      color: #FAF7F2;
+      background: var(--forest-deep);
+      color: var(--gold-light);
+      border: 1px solid rgba(182, 145, 73, 0.45);
       padding: 11px 22px;
       border-radius: 999px;
       font-size: 0.84rem;
+      font-weight: 500;
       opacity: 0;
       transition: all 0.32s var(--ease);
       z-index: 200;
-      box-shadow: 0 12px 24px rgba(28, 25, 23, 0.22);
+      box-shadow: 0 12px 24px rgba(14, 32, 24, 0.32);
     }
     #toast.show { transform: translateX(-50%) translateY(0); opacity: 1; }
 
     @media (max-width: 820px) {
       header { padding: 1rem 1.2rem; }
+      .brand-sub { display: none; }
       .hero-overlay { grid-template-columns: 1fr; padding: 2rem 1.5rem; }
       .hero-cliente h2 { font-size: 2.3rem; }
     }
@@ -500,7 +544,10 @@
 <body>
 
   <header>
-    <a href="#" class="brand" onclick="event.preventDefault()">AURA</a>
+    <a href="#" class="brand-wrap" onclick="event.preventDefault()">
+      <span class="brand">AURA</span>
+      <span class="brand-sub">Concept Store</span>
+    </a>
 
     <div class="nav-controls">
       <div class="pill-switch">
@@ -515,20 +562,20 @@
   </header>
 
   <main class="container">
-    <!-- Hero Boutique con imagen de estudio -->
+    <!-- Hero Boutique Verde Esmeralda -->
     <section id="vistaClienteHero" class="hero-cliente">
       <img class="hero-bg" src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=1400&q=80" alt="Boutique AURA">
       <div class="hero-overlay">
         <div>
-          <span class="hero-tag">Colección Curada</span>
-          <h2>Diseño esencial para <em>cada día</em></h2>
-          <p>Explora piezas disponibles en tiempo real, revisa sus detalles y comparte tu experiencia.</p>
+          <span class="hero-tag">Colección Privada</span>
+          <h2>Elegancia atemporal para <em>cada espacio</em></h2>
+          <p>Descubre piezas curadas con disponibilidad en tiempo real, especificaciones exclusivas y reseñas verificadas.</p>
         </div>
         <div class="search-stack">
-          <input id="inputBuscar" type="text" oninput="filtrarCatalogo()" placeholder="Buscar producto o color...">
+          <input id="inputBuscar" type="text" oninput="filtrarCatalogo()" placeholder="Buscar pieza o tono...">
           <div class="search-row">
             <select id="selectDisponibilidad" onchange="filtrarCatalogo()">
-              <option value="todos">Todos</option>
+              <option value="todos">Todas las piezas</option>
               <option value="disponibles">En existencia</option>
             </select>
             <select id="selectOrden" onchange="filtrarCatalogo()">
@@ -544,11 +591,11 @@
     <!-- Barra Gestión Admin -->
     <section id="vistaAdminBar" class="admin-bar">
       <div class="admin-metrics">
-        <div class="metric-item"><span>Modelos</span><strong id="mModelos">0</strong></div>
+        <div class="metric-item"><span>Modelos activos</span><strong id="mModelos">0</strong></div>
         <div class="metric-item"><span>Piezas en almacén</span><strong id="mPiezas">0</strong></div>
-        <div class="metric-item"><span>Valor inventario</span><strong id="mValor">$0</strong></div>
+        <div class="metric-item"><span>Valor de inventario</span><strong id="mValor">$0</strong></div>
       </div>
-      <button class="btn btn-accent" onclick="abrirModal('modalCrear', true)">+ Nuevo artículo</button>
+      <button class="btn btn-gold" onclick="abrirModalCrear()">+ Nuevo artículo</button>
     </section>
 
     <div class="catalog-head">
@@ -558,24 +605,24 @@
     <div id="galeriaProductos" class="gallery-grid"></div>
   </main>
 
-  <!-- Modal Crear -->
+  <!-- Modal Crear con ID automático -->
   <div id="modalCrear" class="backdrop" onclick="if(event.target===this) cerrarModal('modalCrear')">
     <div class="modal-box">
       <h3>Nuevo artículo</h3>
       <form id="formCrear" onsubmit="crearProducto(event)">
         <div class="form-grid">
-          <div class="form-field"><label>Código SKU *</label><input id="pid" required placeholder="Ej. 006"></div>
-          <div class="form-field"><label>Nombre *</label><input id="nombre" required placeholder="Ej. Reloj"></div>
+          <div class="form-field"><label>Código SKU (Automático)</label><input id="pid" readonly></div>
+          <div class="form-field"><label>Nombre *</label><input id="nombre" required placeholder="Ej. Bolso de piel"></div>
           <div class="form-field"><label>Precio ($ MXN) *</label><input id="precio" type="number" step="0.01" min="0" required></div>
           <div class="form-field"><label>Existencias *</label><input id="stock" type="number" min="0" required></div>
-          <div class="form-field full"><label>Descripción *</label><input id="desc" required></div>
-          <div class="form-field"><label>Color</label><input id="color"></div>
-          <div class="form-field"><label>Garantía</label><input id="garantia"></div>
+          <div class="form-field full"><label>Descripción *</label><input id="desc" required placeholder="Materiales, acabado y estilo..."></div>
+          <div class="form-field"><label>Color</label><input id="color" placeholder="Ej. Verde olivo"></div>
+          <div class="form-field"><label>Garantía</label><input id="garantia" placeholder="Ej. 12 meses"></div>
           <div class="form-field full"><label>URL de fotografía</label><input id="foto" type="url" placeholder="https://..."></div>
         </div>
         <div class="modal-actions">
           <button type="button" class="btn btn-ghost" onclick="cerrarModal('modalCrear')">Cancelar</button>
-          <button type="submit" class="btn btn-accent">Guardar</button>
+          <button type="submit" class="btn btn-forest">Guardar artículo</button>
         </div>
       </form>
     </div>
@@ -587,7 +634,7 @@
       <img id="detImg" class="detail-cover" src="" alt="Artículo">
       <div style="display:flex; justify-content:space-between; align-items:baseline;">
         <h3 id="detNombre" style="margin:0;"></h3>
-        <span id="detPrecio" style="font-size:1.15rem; font-weight:700; color:var(--accent);"></span>
+        <span id="detPrecio" style="font-size:1.18rem; font-weight:700; color:var(--gold);"></span>
       </div>
       <p id="detDesc" style="color:var(--muted); font-size:0.9rem; margin-top:0.3rem;"></p>
       <div class="detail-meta">
@@ -596,11 +643,11 @@
         <div><strong>Color:</strong> <span id="detColor"></span></div>
         <div><strong>Garantía:</strong> <span id="detGarantia"></span></div>
       </div>
-      <strong style="font-size:0.76rem; text-transform:uppercase; color:var(--muted);">Opiniones</strong>
+      <strong style="font-size:0.74rem; text-transform:uppercase; letter-spacing:0.6px; color:var(--muted);">Opiniones de clientes</strong>
       <ul id="detResenas" class="all-reviews"></ul>
       <div class="modal-actions">
         <button class="btn btn-ghost" onclick="cerrarModal('modalDetalle')">Cerrar</button>
-        <button id="detBtnBolsa" class="btn btn-ink">Añadir a la bolsa</button>
+        <button id="detBtnBolsa" class="btn btn-forest">Añadir a la bolsa</button>
       </div>
     </div>
   </div>
@@ -615,12 +662,12 @@
       <div class="form-field"><label>Descripción</label><input id="editDesc"></div>
       <div class="modal-actions">
         <button class="btn btn-ghost" onclick="cerrarModal('modalEditar')">Cancelar</button>
-        <button class="btn btn-ink" onclick="guardarEdicion()">Actualizar</button>
+        <button class="btn btn-forest" onclick="guardarEdicion()">Actualizar</button>
       </div>
     </div>
   </div>
 
-  <!-- Modal Opinar con Estrellas Interactivas -->
+  <!-- Modal Opinar -->
   <div id="modalResena" class="backdrop" onclick="if(event.target===this) cerrarModal('modalResena')">
     <div class="modal-box">
       <h3>Escribir opinión</h3>
@@ -637,10 +684,10 @@
           <span data-v="5" class="active" onclick="seleccionarEstrella(5)">★</span>
         </div>
       </div>
-      <div class="form-field"><label>Comentario</label><input id="resenaTexto" placeholder="Escribe tu reseña..."></div>
+      <div class="form-field"><label>Comentario</label><input id="resenaTexto" placeholder="Comparte tu experiencia con esta pieza..."></div>
       <div class="modal-actions">
         <button class="btn btn-ghost" onclick="cerrarModal('modalResena')">Cancelar</button>
-        <button class="btn btn-accent" onclick="enviarResena()">Publicar</button>
+        <button class="btn btn-gold" onclick="enviarResena()">Publicar opinión</button>
       </div>
     </div>
   </div>
@@ -650,12 +697,12 @@
     <div class="drawer-panel">
       <div class="drawer-top">
         <h3>Tu Bolsa</h3>
-        <button class="btn btn-ghost btn-sm" onclick="cerrarBolsa()">Cerrar</button>
+        <button class="btn btn-sm" style="background:rgba(255,255,255,0.12); color:#F6F7F4;" onclick="cerrarBolsa()">Cerrar</button>
       </div>
       <div id="bolsaLista" class="drawer-items"></div>
       <div class="drawer-bottom">
         <div class="bag-total"><span>Total</span><span id="bolsaTotal">$0</span></div>
-        <button id="btnPagar" class="btn btn-accent" style="width:100%;" onclick="finalizarPedido()">Finalizar pedido</button>
+        <button id="btnPagar" class="btn btn-forest" style="width:100%;" onclick="finalizarPedido()">Finalizar pedido</button>
       </div>
     </div>
   </div>
@@ -678,8 +725,21 @@
       setTimeout(() => t.classList.remove('show'), 2800);
     }
 
-    function abrirModal(id, resetForm = false) {
-      if (resetForm) $('formCrear').reset();
+    function generarSiguienteSKU() {
+      const numeros = productosCache
+        .map(p => parseInt(String(p.producto_id).replace(/\D/g, ''), 10))
+        .filter(n => !isNaN(n));
+      const siguiente = numeros.length ? Math.max(...numeros) + 1 : 1;
+      return String(siguiente).padStart(3, '0');
+    }
+
+    function abrirModalCrear() {
+      $('formCrear').reset();
+      $('pid').value = generarSiguienteSKU();
+      $('modalCrear').style.display = 'flex';
+    }
+
+    function abrirModal(id) {
       $(id).style.display = 'flex';
     }
 
@@ -737,6 +797,7 @@
             <div class="item-media" onclick="abrirDetalle('${p.producto_id}')">
               <img src="${img}" alt="${p.nombre}" onerror="this.src='${DEFAULT_IMG}'">
               <span class="badge-float ${agotado ? 'sold-out' : ''}">${agotado ? 'Agotado' : `${p.stock} disp.`}</span>
+              <span class="sku-pill">#${p.producto_id}</span>
               <span class="quick-view-pill">Vista rápida</span>
             </div>
             <div class="item-info">
@@ -752,7 +813,7 @@
               ${ultima ? `
                 <div class="review-box">
                   <div class="review-head">
-                    <span>${ultima.cliente} · ${'★'.repeat(ultima.calificacion)}</span>
+                    <span>${ultima.cliente} · <span style="color:var(--gold);">${'★'.repeat(ultima.calificacion)}</span></span>
                     <span>${resenas.length} opinión(es)</span>
                   </div>
                   <div>"${ultima.texto}"</div>
@@ -763,7 +824,7 @@
                   <button class="btn btn-ghost btn-sm grow" onclick="abrirEditar('${p.producto_id}')">Editar</button>
                   <button class="btn btn-danger btn-sm" onclick="eliminarProducto('${p.producto_id}')">Eliminar</button>
                 ` : `
-                  <button class="btn btn-ink btn-sm grow" ${agotado ? 'disabled style="opacity:0.45;cursor:not-allowed;"' : ''} onclick="agregarBolsa('${p.producto_id}')">
+                  <button class="btn btn-forest btn-sm grow" ${agotado ? 'disabled style="opacity:0.45;cursor:not-allowed;"' : ''} onclick="agregarBolsa('${p.producto_id}')">
                     ${agotado ? 'Sin existencia' : 'Añadir a bolsa'}
                   </button>
                   <button class="btn btn-ghost btn-sm" onclick="abrirResena('${p.producto_id}')">Opinar</button>
@@ -778,7 +839,7 @@
     async function crearProducto(e) {
       e.preventDefault();
       const body = {
-        producto_id: $('pid').value.trim(),
+        producto_id: $('pid').value.trim() || generarSiguienteSKU(),
         nombre: $('nombre').value.trim(),
         precio: $('precio').value,
         stock: $('stock').value,
@@ -794,7 +855,7 @@
       });
       if (res.ok) {
         cerrarModal('modalCrear');
-        mostrarToast('Artículo publicado');
+        mostrarToast(`Artículo #${body.producto_id} publicado`);
         cargarProductos();
       } else {
         const err = await res.json();
@@ -856,7 +917,7 @@
       btnBolsa.onclick = () => { agregarBolsa(p.producto_id); cerrarModal('modalDetalle'); };
 
       $('detResenas').innerHTML = (p.comentarios || []).map(c => `
-        <li><strong>${c.cliente}</strong> · <span style="color:var(--accent);">${'★'.repeat(c.calificacion)}</span><div>${c.texto}</div></li>
+        <li><strong>${c.cliente}</strong> · <span style="color:var(--gold);">${'★'.repeat(c.calificacion)}</span><div>${c.texto}</div></li>
       `).join('') || '<li style="color:var(--muted);">Sin opiniones aún.</li>';
 
       abrirModal('modalDetalle');
@@ -958,8 +1019,8 @@
           <div class="bag-row">
             <img src="${i.img}" alt="${i.nombre}">
             <div style="flex:1;">
-              <strong style="font-size:0.9rem;">${i.nombre}</strong>
-              <div style="font-size:0.82rem; color:var(--accent); font-weight:700;">$${(i.precio * i.cantidad).toLocaleString('es-MX')}</div>
+              <strong style="font-size:0.9rem; color:var(--forest-deep);">${i.nombre}</strong>
+              <div style="font-size:0.82rem; color:var(--gold); font-weight:700;">$${(i.precio * i.cantidad).toLocaleString('es-MX')}</div>
               <div class="bag-qty">
                 <button onclick="cambiarCantBolsa('${i.producto_id}', -1)">−</button>
                 <span style="font-size:0.84rem; font-weight:700;">${i.cantidad}</span>
